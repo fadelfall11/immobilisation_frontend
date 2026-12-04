@@ -484,7 +484,7 @@ function badgeColor(type: LocationType): string {
               <label class="pro-label">Parent</label>
               <select class="pro-select" [ngModel]="form.parentId ?? ''" (ngModelChange)="form.parentId = toNullableNumber($event)">
                 <option value="">Aucun parent</option>
-                <option *ngFor="let item of parentOptions()" [value]="item.id">{{ item.path }}</option>
+                <option *ngFor="let item of parentOptions()" [ngValue]="item.id">{{ item.path }}</option>
               </select>
             </div>
             <div class="pro-field">
@@ -555,8 +555,10 @@ export class LocalisationsComponent implements OnInit {
     }
     return visibleNodes(this.tree(), this.collapsedIds());
   });
-  readonly parentOptions = computed(() => {
-    const expectedParentType = this.parentTypeFor(this.form.locationType);
+  // Keep this as a method, not a computed signal: form.locationType is a
+  // plain field, so a computed value would not be invalidated when the type changes.
+  parentOptions(type: LocationType = this.form.locationType): LocationNode[] {
+    const expectedParentType = this.parentTypeFor(type);
     if (!expectedParentType) return [];
     const blockedIds = new Set<number>();
     if (this.editingId()) {
@@ -567,7 +569,7 @@ export class LocalisationsComponent implements OnInit {
       .filter(node => node.locationType === expectedParentType)
       .filter(node => !blockedIds.has(node.id))
       .sort((a, b) => a.path.localeCompare(b.path, 'fr', { sensitivity: 'base' }));
-  });
+  }
   readonly filteredAssets = computed(() => {
     const query = this.assetSearch().trim().toLowerCase();
     return this.assets().filter(asset => {
@@ -877,7 +879,7 @@ export class LocalisationsComponent implements OnInit {
     const current = this.detail();
     if (!current) return null;
     if (this.parentTypeFor(type) === current.locationType) return current.id;
-    return this.parentOptions().find(item => item.locationType === this.parentTypeFor(type))?.id ?? null;
+    return this.parentOptions(type).find(item => item.locationType === this.parentTypeFor(type))?.id ?? null;
   }
 
   selectedSiteGeo(locationId: number | null): string {
