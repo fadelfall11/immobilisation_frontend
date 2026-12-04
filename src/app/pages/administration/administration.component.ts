@@ -35,17 +35,17 @@ function generatePassword(length: number = 12): string {
   standalone: true,
   imports: [CommonModule, FormsModule, TableComponent, ModalComponent, BtnComponent, AlertComponent, AuditLogsComponent],
   template: `
-    <div class="page-shell" style="background:radial-gradient(circle at 12% -8%, rgba(37,99,235,0.16), transparent 38%), radial-gradient(circle at 92% 0%, rgba(147,51,234,0.12), transparent 42%)">
-      <!-- Premium Header -->
-      <section class="page-hero page-in" style="background:linear-gradient(135deg, rgba(37,99,235,0.12) 0%, rgba(147,51,234,0.1) 100%);border-radius:28px;overflow:hidden;box-shadow:0 26px 70px rgba(15,23,42,0.12)">
+    <div class="page-shell">
+      <!-- En-tête de la page -->
+      <section class="page-hero page-in">
         <div class="page-hero-inner">
           <div class="page-hero-copy">
-            <div class="page-kicker" style="background:linear-gradient(135deg, var(--blue-bright), var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">⚙️ Administration</div>
-            <h1 class="page-title" style="font-size:42px;font-weight:900;background:linear-gradient(135deg, var(--text-1), var(--blue-bright));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Gestion Centralisée</h1>
+            <div class="page-kicker">Administration</div>
+            <h1 class="page-title">Administration</h1>
             <p class="page-subtitle">{{activeTab() === 'users' ? "Système de gestion des utilisateurs et permissions avancé" : "Audit complet de tous les événements et modifications"}}</p>
           </div>
           <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;justify-content:flex-end">
-            <!-- Premium Stats Cards -->
+            <!-- Indicateurs de gestion -->
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px" *ngIf="activeTab() === 'users'">
               <div style="padding:16px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:12px;backdrop-filter:blur(10px)">
                 <div style="font-size:11px;color:var(--blue-bright);font-weight:800">TOTAL</div>
@@ -162,7 +162,7 @@ function generatePassword(length: number = 12): string {
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
             <div style="display:flex;flex-direction:column;gap:8px">
               <label style="font-size:12px;font-weight:700;color:var(--text-3)">🔍 Rechercher</label>
-              <input type="text" placeholder="Nom, email, username..." [(ngModel)]="searchQuery" (ngModelChange)="filterUsers()"
+              <input type="text" placeholder="Nom, adresse e-mail ou identifiant…" [(ngModel)]="searchQuery" (ngModelChange)="filterUsers()"
                 style="padding:10px 14px;border-radius:12px;font-size:13px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1);transition:all 0.2s" (focus)="$any($event.target).style.borderColor='var(--blue-bright)'" (blur)="$any($event.target).style.borderColor='var(--border-1)'"/>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px">
