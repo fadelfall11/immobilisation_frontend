@@ -19,7 +19,7 @@ const REPORTS: ReportDef[] = [
       <section class="page-hero page-in">
         <div class="page-hero-inner">
           <div class="page-hero-copy">
-            <div class="page-kicker">Direction financiere</div>
+            <div class="page-kicker">Direction financière</div>
             <h1 class="page-title">Rapports & exports</h1>
             <p class="page-subtitle">Générez en un clic des supports propres pour la direction, l’audit et les opérations, dans une présentation plus premium.</p>
           </div>
@@ -32,7 +32,7 @@ const REPORTS: ReportDef[] = [
             <div class="hero-metric">
               <div class="hero-metric-label">Rapports</div>
               <div class="hero-metric-value">{{reports.length}}</div>
-              <div class="hero-metric-sub">Modeles disponibles</div>
+              <div class="hero-metric-sub">Modèles disponibles</div>
             </div>
           </div>
         </div>
@@ -42,9 +42,9 @@ const REPORTS: ReportDef[] = [
       <ui-alert *ngIf="error()" type="error" style="margin-bottom:24px">{{error()}}</ui-alert>
 
       <!-- Main export cards -->
-      <div class="pro-grid-2" style="margin-bottom:40px;gap:28px">
+      <div class="pro-grid-2" style="margin-bottom:24px;gap:18px">
         <ng-container *ngFor="let r of reports">
-          <div class="section-card" style="padding:32px;transition:all 0.3s var(--ease);position:relative"
+          <div class="section-card" style="padding:24px;transition:all 0.2s ease;position:relative"
             (mouseenter)="$any($event.currentTarget).style.transform='translateY(-4px)'"
             (mouseleave)="$any($event.currentTarget).style.transform=''">
             <div style="position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;opacity:0.06"
