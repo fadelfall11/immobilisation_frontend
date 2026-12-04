@@ -11,17 +11,17 @@ const NORMES = ['IFRS', 'PCG'];
   standalone: true,
   imports: [CommonModule, FormsModule, CardComponent, TableComponent, ModalComponent, BtnComponent, AlertComponent],
   template: `
-    <div style="padding-bottom:60px">
-      <div class="page-in" style="margin-bottom:32px;display:flex;align-items:center;justify-content:space-between">
+    <div class="page-shell">
+      <header class="page-header page-in">
         <div>
-          <h1 style="font-size:28px;font-weight:900;letter-spacing:-0.03em;background:linear-gradient(to right,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Réévaluations d'Actifs</h1>
-          <p style="font-size:14px;color:var(--text-3);margin-top:4px">Mises à jour de la valeur juste selon les normes comptables</p>
+          <h1 class="page-title">Réévaluations d’actifs</h1>
+          <p class="page-subtitle">Mise à jour de la juste valeur des immobilisations selon les normes comptables.</p>
         </div>
         <ui-btn size="lg" (click)="showCreate.set(true)" [extraStyle]="{borderRadius:'16px'}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="16" height="16"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
           Nouvelle réévaluation
         </ui-btn>
-      </div>
+      </header>
 
       <ui-alert *ngIf="success()" type="success" style="margin-bottom:24px">{{success()}}</ui-alert>
 
@@ -33,14 +33,14 @@ const NORMES = ['IFRS', 'PCG'];
       <!-- MODAL -->
       <ui-modal [open]="showCreate()" (close)="showCreate.set(false);createError.set('')"
         title="Nouvelle réévaluation"
-        eyebrow="Comite de valorisation"
-        subtitle="Cadrez la mise a jour de valeur avec la norme appliquee, les montants compares et la justification associee."
+        eyebrow="Comité de valorisation"
+        subtitle="Cadrez la mise à jour de valeur avec la norme appliquée, les montants comparés et la justification associée."
         tone="amber"
         visualLabel="Valorisation"
-        visualTitle="Decision documentee"
-        visualSubtitle="Une presentation nette pour les arbitrages et la conformite"
+        visualTitle="Décision documentée"
+        visualSubtitle="Une présentation nette pour les arbitrages et la conformité"
         [showFooter]="true"
-        [bodyPadding]="'26px 28px 22px'"
+        [bodyPadding]="'20px 22px'"
         [width]="640">
         <div style="display:flex;flex-direction:column;gap:20px">
           <div class="pro-grid-2" style="gap:14px">
