@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://hubcap-sulfur-embattled.ngrok-free.dev/api/v1'
+  apiUrl: 'https://immobilisation-backend-gs7v.onrender.com/api/v1'
 };
