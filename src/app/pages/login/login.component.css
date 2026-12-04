@@ -1,0 +1,201 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.login-wrap {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--bg);
+  overflow: visible;
+  padding: 32px 0;
+}
+
+/* ── Elegant Ambient Background ── */
+.login-ambient {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 800px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(22, 125, 109, 0.13) 0%, rgba(22, 125, 109, 0.04) 42%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  animation: ambient-pulse 10s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes ambient-pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  100% { transform: translate(-50%, -45%) scale(1.1); opacity: 1; }
+}
+
+/* ── Centered Form Container ── */
+.login-form-panel {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-inner {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Clean Logo ── */
+.login-logo-wrap {
+  margin-bottom: 32px;
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.login-logo {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: white;
+  box-shadow: 0 10px 25px rgba(22, 125, 109, 0.22);
+}
+
+/* ── White Premium Card ── */
+.login-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: var(--shadow-xl);
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  position: relative;
+}
+
+.login-card-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.02em;
+}
+
+.login-sub {
+  font-size: 14px;
+  color: var(--text-3);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Inputs with Icons ── */
+.login-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-fields .pro-field {
+  position: relative;
+}
+
+.login-fields .pro-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-4);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.input-with-icon:focus-within .input-icon {
+  color: var(--accent);
+}
+
+.login-fields .pro-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border-md);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--text-1);
+  font-size: 15px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.login-fields .pro-input.has-icon {
+  padding-left: 44px;
+}
+
+.login-fields .pro-input:focus {
+  background: var(--bg-panel);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.login-fields .pro-input::placeholder {
+  color: var(--text-4);
+}
+
+/* ── Footer ── */
+.login-footer {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--text-3);
+  animation: fadeIn 0.8s ease 0.4s both;
+}
+
+@media (max-height: 680px) {
+  .login-wrap { align-items: flex-start; padding: 24px 0; }
+  .login-logo-wrap { margin-bottom: 18px; }
+  .login-logo { width: 52px; height: 52px; border-radius: 15px; }
+  .login-card { padding: 28px; }
+  .login-card-header { margin-bottom: 22px; }
+  .login-fields { gap: 16px; }
+  .login-footer { margin-top: 20px; }
+}
+
+/* ── Animations ── */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,8 @@
+/node_modules/
+/dist/
+/.angular/
+/.uploads/
+/coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
