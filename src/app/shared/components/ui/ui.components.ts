@@ -244,8 +244,8 @@ export interface TableColumn {
     </div>
     <ng-container *ngIf="!loading">
       <ui-empty-state *ngIf="data.length===0" [icon]="emptyIcon" [title]="emptyTitle" [desc]="emptyDesc"></ui-empty-state>
-      <div *ngIf="data.length>0" class="section-card" style="overflow-x:auto">
-        <table style="width:100%;border-collapse:separate;border-spacing:0">
+      <div *ngIf="data.length>0" class="section-card legacy-table-wrap" style="overflow-x:auto">
+        <table class="legacy-table" style="width:100%;border-collapse:separate;border-spacing:0">
           <thead>
             <tr>
               <th *ngFor="let col of columns; let i=index" [ngStyle]="thStyle(i)">{{col.label}}</th>
