@@ -13,13 +13,13 @@ import { CardComponent, BtnComponent, AlertComponent } from '../../shared/compon
       <section class="page-hero page-in">
         <div class="page-hero-inner">
           <div class="page-hero-copy">
-            <div class="page-kicker">Structure de donnees</div>
-            <h1 class="page-title">Referentiels</h1>
+            <div class="page-kicker">Structure de données</div>
+            <h1 class="page-title">Référentiels</h1>
             <p class="page-subtitle">Administrez les codes géographiques, analytiques et comptables depuis une vue plus structurée et plus qualitative.</p>
           </div>
           <div class="hero-metrics">
             <div class="hero-metric">
-              <div class="hero-metric-label">Geos</div>
+              <div class="hero-metric-label">Codes géographiques</div>
               <div class="hero-metric-value">{{geoRefs().length}}</div>
               <div class="hero-metric-sub">Sites actifs</div>
             </div>
@@ -34,10 +34,10 @@ import { CardComponent, BtnComponent, AlertComponent } from '../../shared/compon
 
       <ui-alert *ngIf="success()" type="success" style="margin-bottom:24px">{{success()}}</ui-alert>
 
-      <div class="pro-grid-3" style="gap:28px">
+      <div class="pro-grid-3" style="gap:16px">
 
         <!-- GEO -->
-        <ui-card [accent]="true" [extraStyle]="{padding:'28px'}">
+        <ui-card [accent]="true" [extraStyle]="{padding:'20px'}">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
             <div>
               <h3 style="font-size:16px;font-weight:800;color:var(--text-1)">Codes Géographiques</h3>
@@ -70,7 +70,7 @@ import { CardComponent, BtnComponent, AlertComponent } from '../../shared/compon
         </ui-card>
 
         <!-- ANALYTIC -->
-        <ui-card [extraStyle]="{padding:'28px',border:'1px solid var(--border-1)'}">
+        <ui-card [extraStyle]="{padding:'20px',border:'1px solid var(--border-1)'}">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
             <div>
               <h3 style="font-size:16px;font-weight:800;color:var(--text-1)">Codes Analytiques</h3>
