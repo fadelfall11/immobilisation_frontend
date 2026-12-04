@@ -73,12 +73,12 @@ export class AlertComponent {
   get boxStyle() {
     const s = this.styles[this.type];
     return {
-      padding: '16px 20px', borderRadius: '16px',
+      padding: '12px 15px', borderRadius: '12px',
       background: s.bg, border: `1px solid ${s.b}`, color: s.c,
-      fontSize: '13.5px', fontWeight: '600',
+      fontSize: '13px', fontWeight: '600',
       display: 'flex', alignItems: 'center', gap: '12px',
       backdropFilter: 'blur(8px)',
-      boxShadow: 'var(--shadow-md)'
+      boxShadow: 'var(--shadow-sm)'
     };
   }
 }
@@ -97,18 +97,17 @@ export class AlertComponent {
   styles: [`
     .empty-state {
       text-align: center;
-      padding: 60px 40px;
+      padding: 40px 24px;
       animation: slide-up 0.5s var(--ease) both;
     }
     .empty-state-icon {
-      font-size: 48px;
-      margin-bottom: 16px;
-      opacity: 0.5;
-      animation: float 3s ease-in-out infinite;
+      font-size: 40px;
+      margin-bottom: 12px;
+      opacity: 0.72;
     }
     .empty-state-title {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 720;
       color: var(--text-2);
       margin-bottom: 8px;
     }
@@ -188,10 +187,10 @@ export class StatCardComponent {
 
   get cardStyle() {
     return {
-      padding: '22px',
-      borderRadius: 'var(--r-xl)',
+      padding: '19px',
+      borderRadius: '16px',
       border: '1px solid var(--border)',
-      background: 'linear-gradient(145deg, var(--bg-panel) 0%, var(--bg-elevated) 100%)',
+      background: 'var(--bg-panel)',
       transition: 'all 0.35s var(--ease)',
       cursor: 'default',
       position: 'relative',
@@ -203,7 +202,7 @@ export class StatCardComponent {
     return {
       width: '36px',
       height: '36px',
-      borderRadius: '8px',
+      borderRadius: '10px',
       background: this.accent ? 'var(--accent)' : 'var(--accent-soft)',
       display: 'grid',
       placeItems: 'center',
@@ -214,8 +213,8 @@ export class StatCardComponent {
   onHover(enter: boolean, e: MouseEvent) {
     const el = e.currentTarget as HTMLElement;
     el.style.borderColor = enter ? 'var(--border-md)' : 'var(--border)';
-    el.style.transform = enter ? 'translateY(-3px)' : '';
-    el.style.boxShadow = enter ? 'var(--shadow-lg), 0 0 24px var(--accent-soft)' : '';
+    el.style.transform = enter ? 'translateY(-2px)' : '';
+    el.style.boxShadow = enter ? 'var(--shadow-md)' : '';
   }
 }
 
@@ -234,10 +233,10 @@ export interface TableColumn {
   imports: [CommonModule, SpinnerComponent, EmptyStateComponent],
   styles: [`
     .table-row-animated {
-      animation: slide-up 0.4s var(--ease) both;
-      transition: background 0.2s var(--ease);
+      animation: none;
+      transition: background .16s ease;
     }
-    .table-row-animated:hover { background: var(--surface-1) !important; }
+    .table-row-animated:hover { background: var(--accent-soft) !important; }
   `],
   template: `
     <div *ngIf="loading" style="padding:40px;display:flex;justify-content:center">
@@ -308,8 +307,8 @@ export class TableComponent {
   onRowHover(e: MouseEvent, enter: boolean) {
     const el = e.currentTarget as HTMLElement;
     if (enter) {
-      el.style.background = 'var(--surface-1)';
-      el.style.transform = 'translateX(2px)';
+      el.style.background = 'var(--accent-soft)';
+      el.style.transform = '';
     } else {
       el.style.background = 'transparent';
       el.style.transform = '';
@@ -329,19 +328,23 @@ export class TableComponent {
       inset: 0;
       z-index: 1000;
       display: flex;
+      align-items: center;
       justify-content: center;
-      padding: 40px 20px;
+      padding: 24px;
       overflow-y: auto;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 30, 33, .48);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
     }
     .ui-modal-shell {
       position: relative;
+      display: flex;
+      flex-direction: column;
       width: 100%;
-      margin: auto 0;
+      max-height: calc(100dvh - 48px);
+      margin: auto;
       overflow: hidden;
-      border-radius: 24px;
+      border-radius: 19px;
       border: 1px solid var(--border);
       background: var(--bg-panel);
       box-shadow: var(--shadow-xl);
@@ -357,46 +360,49 @@ export class TableComponent {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
-      padding: 24px 24px 20px;
+      gap: 14px;
+      padding: 20px 22px 15px;
       border-bottom: 1px solid var(--border);
+      flex: 0 0 auto;
     }
     .ui-modal-header-copy {
       flex: 1;
       min-width: 0;
     }
     .ui-modal-eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .1em;
       text-transform: uppercase;
       color: var(--modal-accent, var(--accent));
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .ui-modal-title {
       margin: 0;
-      font-size: 24px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 760;
       line-height: 1.2;
-      letter-spacing: -0.03em;
+      letter-spacing: -.03em;
       color: var(--text-1);
     }
     .ui-modal-subtitle {
       margin: 6px 0 0;
       color: var(--text-3);
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 12.5px;
+      line-height: 1.45;
+      max-width: 650px;
     }
     .ui-modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 9px;
       border: 1px solid var(--border-md);
       background: var(--bg-elevated);
       color: var(--text-3);
       display: grid;
       place-items: center;
-      transition: all 0.2s var(--ease);
+      transition: all .18s ease;
     }
     .ui-modal-close:hover {
       color: var(--text-1);
@@ -404,19 +410,35 @@ export class TableComponent {
       background: var(--bg-hover);
     }
     .ui-modal-body {
-      padding: 24px;
+      min-height: 0;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 20px;
     }
     .ui-modal-footer {
       display: flex;
       justify-content: flex-end;
-      gap: 12px;
-      padding: 20px 24px;
+      gap: 10px;
+      padding: 14px 20px;
       border-top: 1px solid var(--border);
-      background: var(--bg-hover);
+      background: var(--surface-1);
+      flex: 0 0 auto;
     }
     @media (max-width: 640px) {
-      .ui-modal-overlay { padding: 0; }
-      .ui-modal-shell { border-radius: 0; height: 100dvh; margin: 0; }
+      .ui-modal-overlay { align-items: stretch; padding: 0; }
+      .ui-modal-shell {
+        width: 100%;
+        max-width: none !important;
+        max-height: 100dvh;
+        height: 100dvh;
+        margin: 0;
+        border-radius: 0;
+      }
+      .ui-modal-header { padding: 18px 16px 14px; }
+      .ui-modal-body { padding: 16px !important; }
+      .ui-modal-footer { padding: 12px 16px; }
+      .ui-modal-title { font-size: 19px; }
     }
   `],
   template: `
@@ -425,7 +447,7 @@ export class TableComponent {
         [ngStyle]="shellStyle"
         role="dialog"
         aria-modal="true"
-        [attr.aria-label]="title || 'Fenetre de dialogue'"
+        [attr.aria-label]="title || 'Fenêtre de dialogue'"
         (click)="$event.stopPropagation()">
         <div class="ui-modal-accent"></div>
 
@@ -470,7 +492,7 @@ export class ModalComponent implements OnDestroy {
   @Input() subtitle = '';
   @Input() eyebrow = '';
   @Input() tone: 'indigo'|'emerald'|'amber'|'rose'|'slate' = 'indigo';
-  @Input() bodyPadding = '24px';
+  @Input() bodyPadding = '20px';
   @Input() showFooter = false;
   @Input() closeOnBackdrop = true;
   @Input() closeOnEscape = true;
@@ -623,7 +645,7 @@ export class BtnComponent {
     return {
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
       transition: 'all 0.2s var(--ease)', cursor: this.disabled ? 'not-allowed' : 'pointer',
-      opacity: this.disabled ? '0.4' : '1',
+      opacity: this.disabled ? '0.55' : '1',
       fontFamily: 'var(--font)', whiteSpace: 'nowrap',
       ...this.variants[this.variant], ...this.sizes[this.size], ...this.extraStyle
     };
@@ -655,10 +677,10 @@ export interface DataTableColumn extends TableColumn {
   imports: [CommonModule, SpinnerComponent, EmptyStateComponent, BtnComponent],
   styles: [`
     .table-row-animated {
-      animation: slide-up 0.45s var(--ease) both;
-      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+      animation: none;
+      transition: background .16s ease;
     }
-    .table-row-animated:hover { background: transparent !important; }
+    .table-row-animated:hover { background: var(--accent-soft) !important; }
   `],
   template: `
     <div class="toolbar-card" style="margin-bottom:16px" *ngIf="toolbar">
