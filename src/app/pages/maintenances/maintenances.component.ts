@@ -23,16 +23,16 @@ function badge(text: string, color: string) {
   imports: [CommonModule, FormsModule, CardComponent, TableComponent, ModalComponent, BtnComponent, AlertComponent],
   template: `
     <div class="page-shell">
-      <div class="page-in" style="margin-bottom:32px;display:flex;align-items:center;justify-content:space-between">
+      <header class="page-header page-in">
         <div>
-          <h1 style="font-size:28px;font-weight:900;letter-spacing:-0.03em;background:linear-gradient(135deg,var(--text-1),var(--blue-bright));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Maintenances</h1>
-          <p style="font-size:14px;color:var(--text-3);margin-top:4px">Suivi des interventions et entretiens préventifs</p>
+          <h1 class="page-title">Maintenances</h1>
+          <p class="page-subtitle">Suivi des interventions et des entretiens préventifs.</p>
         </div>
         <ui-btn size="lg" (click)="showCreate.set(true)" [extraStyle]="{borderRadius:'16px'}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="16" height="16"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
           Nouvelle intervention
         </ui-btn>
-      </div>
+      </header>
 
       <ui-alert *ngIf="success()" type="success" style="margin-bottom:24px">{{success()}}</ui-alert>
 
@@ -57,13 +57,13 @@ function badge(text: string, color: string) {
       <ui-modal [open]="showCreate()" (close)="showCreate.set(false);createError.set('')"
         title="Enregistrer une intervention"
         eyebrow="Atelier maintenance"
-        subtitle="Documentez chaque intervention avec le bon actif, le type d'opération, le prestataire et le cout associe."
+        subtitle="Documentez chaque intervention avec l’actif, le type d’opération, le prestataire et le coût associé."
         tone="emerald"
         visualLabel="Maintenance"
         visualTitle="Journal technique"
         visualSubtitle="Une saisie propre pour un suivi fiable des interventions"
         [showFooter]="true"
-        [bodyPadding]="'26px 28px 22px'"
+        [bodyPadding]="'20px 22px'"
         [width]="620">
         <div style="display:flex;flex-direction:column;gap:20px">
           <div class="pro-grid-2" style="gap:14px">
