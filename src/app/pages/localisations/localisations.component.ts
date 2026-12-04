@@ -196,7 +196,7 @@ function badgeColor(type: LocationType): string {
     <div class="page-shell page-in">
       <div class="page-header animate-stagger">
         <div class="page-title-group">
-          <div class="page-eyebrow">Premium workspace</div>
+          <div class="page-eyebrow">Structure patrimoniale</div>
           <h1 class="page-title">Localisations hiérarchiques</h1>
           <p class="page-subtitle">
             Arborescence multi-niveaux, indicateurs par emplacement et pilotage du parc par site, bâtiment, étage et local.
