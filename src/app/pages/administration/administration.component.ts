@@ -344,8 +344,8 @@ function generatePassword(length: number = 12): string {
                 (click)="editActif = !editActif"
                 [style.background]="editActif ? 'var(--green)' : 'rgba(255,255,255,0.1)'"
                 style="width:44px;height:24px;border:0;padding:0;border-radius:99px;cursor:pointer;position:relative;transition:all 0.3s">
-                <div [style.left]="editActif ? '22px' : '2px'" style="position:absolute;top:2px;width:20px;height:20px;background:white;border-radius:99px;transition:all 0.3s;box-shadow:0 2px 4px rgba(0,0,0,0.3)"></div>
-              </div>
+                <span aria-hidden="true" [style.left]="editActif ? '22px' : '2px'" style="position:absolute;top:2px;width:20px;height:20px;background:white;border-radius:99px;transition:all 0.3s;box-shadow:0 2px 4px rgba(0,0,0,0.3)"></span>
+              </button>
             </div>
           </div>
 
