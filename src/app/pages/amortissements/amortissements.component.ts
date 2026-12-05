@@ -361,6 +361,10 @@ export class AmortissementsComponent implements OnInit {
   }
 
   async create() {
+    if (this.isFormInvalid()) {
+      this.createError.set("Vérifiez le bien, la période, la date et le montant de la dotation avant l'enregistrement.");
+      return;
+    }
     this.creating.set(true); this.createError.set('');
     try {
       await this.api.createAmortissement({
