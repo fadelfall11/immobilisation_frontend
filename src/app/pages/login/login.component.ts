@@ -78,7 +78,7 @@ export class LoginComponent {
     const email = this.form.email.trim();
     return !email
       || email.length > 100
-      || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)
+      || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
       || !this.form.motPasse;
   }
 
