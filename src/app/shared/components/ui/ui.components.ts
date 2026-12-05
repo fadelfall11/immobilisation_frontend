@@ -331,7 +331,7 @@ export class TableComponent {
       align-items: center;
       justify-content: center;
       padding: 24px;
-      overflow-y: auto;
+      overflow: hidden;
       background: rgba(9, 30, 33, .48);
       backdrop-filter: blur(9px);
       -webkit-backdrop-filter: blur(9px);
@@ -352,8 +352,8 @@ export class TableComponent {
       box-shadow: var(--shadow-xl);
     }
     .ui-modal-shell.ui-modal-fit-viewport {
-      height: calc(100dvh - 48px);
-      max-height: calc(100dvh - 48px);
+      height: min(900px, calc(100dvh - 32px));
+      max-height: calc(100dvh - 32px);
     }
     .ui-modal-accent {
       position: absolute;
@@ -416,14 +416,18 @@ export class TableComponent {
       background: var(--bg-hover);
     }
     .ui-modal-body {
-      flex: 1 1 auto;
+      flex: 1 1 0%;
       min-width: 0;
       min-height: 0;
+      height: 0;
+      max-height: 100%;
       width: 100%;
       box-sizing: border-box;
       overflow-x: hidden;
       overflow-y: auto;
       overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       scrollbar-gutter: stable;
       padding: 20px;
     }
@@ -440,7 +444,7 @@ export class TableComponent {
       flex: 0 0 auto;
     }
     @media (max-width: 640px) {
-      .ui-modal-overlay { align-items: stretch; padding: 0; }
+      .ui-modal-overlay { align-items: stretch; padding: 0; overflow: hidden; }
       .ui-modal-shell {
         width: 100%;
         max-width: none !important;
