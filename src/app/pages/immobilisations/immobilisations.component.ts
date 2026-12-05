@@ -210,9 +210,10 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
         visualTitle="Gestion guidee"
         visualSubtitle="Structure claire pour un enregistrement rapide et fiable"
         [showFooter]="true"
-        [bodyPadding]="'28px 30px 24px'"
+        [fitViewport]="true"
+        [bodyPadding]="'18px 20px'"
         [width]="850">
-        <div style="display:flex;flex-direction:column;gap:32px">
+        <div class="asset-create-form">
           <!-- Simple Stepper -->
           <div style="display:flex;gap:4px;margin-bottom:8px">
             <div style="flex:1;height:4px;border-radius:2px;background:var(--accent)"></div>
@@ -228,13 +229,13 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
 
           <!-- Identity -->
           <div class="pro-section">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
               <div style="background:var(--blue-soft);color:var(--blue);width:32px;height:32px;border-radius:8px;display:grid;place-items:center">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
               </div>
               <h4 class="m-0 text-[15px] font-bold text-text-1">Identité du Bien</h4>
             </div>
-            <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;flex-direction:column;gap:12px">
               <div class="pro-field">
                 <label class="pro-label">Libellé de l'immobilisation *</label>
                 <input placeholder="Ex: PC portable Dell Latitude..." [(ngModel)]="form.libelle" (ngModelChange)="onLibelleChange($event)"
@@ -258,7 +259,7 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
             </div>
 
             <!-- Site / Building / Floor / Local hierarchical selects -->
-            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px">
+            <div class="asset-create-location-grid">
               <div class="pro-field">
                 <label class="pro-label">Site *</label>
                 <select [ngModel]="selectedSiteId()" (ngModelChange)="onSiteChange($event)" class="pro-select">
@@ -294,7 +295,7 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
               Retirer explicitement la localisation actuelle
             </label>
 
-            <div class="pro-grid-3" style="gap:20px">
+            <div class="pro-grid-3 asset-create-grid" style="gap:14px">
               <div class="pro-field" *ngIf="!editingId()">
                 <label class="pro-label">Code Géo *</label>
                 <input class="pro-input" [ngModel]="form.geoCode" disabled readonly placeholder="Auto-calculé" />
@@ -360,13 +361,13 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
             </div>
           </div>
 
-          <div modal-footer style="display:flex;gap:12px;justify-content:flex-end;width:100%">
+        </div>
+        <div modal-footer class="asset-create-footer">
             <ui-btn variant="ghost" (click)="showCreate.set(false); createError.set(''); editingId.set(null)">Annuler</ui-btn>
             <ui-btn (click)="create()" [disabled]="creating() || (!editingId() && (!form.geoCode || !form.analyticCode || !form.natureCode)) || !form.libelle || !form.dateAcquisition || !form.valeur || isFinancialFormInvalid()" [loading]="creating()">
               {{ editingId() ? 'Enregistrer les modifications' : 'Enregistrer l\'actif' }}
             </ui-btn>
-          </div>
-        </div>
+          </div>>
       </ui-modal>
 
       <!-- DETAIL MODAL -->
