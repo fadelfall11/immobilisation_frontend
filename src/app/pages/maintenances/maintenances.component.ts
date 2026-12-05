@@ -102,7 +102,7 @@ function badge(text: string, color: string) {
             </div>
             <div class="pro-field">
               <label class="pro-label">Date d'intervention *</label>
-              <input type="date" [max]="today" [(ngModel)]="form.dateIntervention"
+              <input type="date" [min]="selectedAsset()?.dateAcquisition || null" [max]="today" [(ngModel)]="form.dateIntervention"
                 class="pro-input"/>
             </div>
           </div>
@@ -167,14 +167,22 @@ export class MaintenancesComponent implements OnInit {
     this.createError.set('');
   }
 
+  selectedAsset(): any | null {
+    return this.immobils().find(item => String(item.id) === String(this.form.immobilisationId)) || null;
+  }
+
   isFormInvalid(): boolean {
     const cost = Number(this.form.cout);
+    const acquisitionDate = this.selectedAsset()?.dateAcquisition
+      ? String(this.selectedAsset().dateAcquisition).slice(0, 10)
+      : '';
     return !this.form.immobilisationId
-      || !this.immobils().some(item => String(item.id) === String(this.form.immobilisationId))
+      || !this.selectedAsset()
       || !this.types.includes(this.form.typeMaintenance)
       || this.form.typeMaintenance.length > 50
-      || !this.form.dateIntervention
+      || !/^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$/.test(this.form.dateIntervention)
       || this.form.dateIntervention > this.today
+      || (!!acquisitionDate && this.form.dateIntervention < acquisitionDate)
       || !Number.isFinite(cost)
       || cost <= 0
       || this.form.prestataire.length > 200
