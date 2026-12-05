@@ -32,7 +32,8 @@ import { CardComponent, BtnComponent, AlertComponent } from '../../shared/compon
         </div>
       </section>
 
-      <ui-alert *ngIf="success()" type="success" style="margin-bottom:24px">{{success()}}</ui-alert>
+      <ui-alert *ngIf="success()" type="success" style="margin-bottom:12px">{{success()}}</ui-alert>
+      <ui-alert *ngIf="error()" type="error" style="margin-bottom:24px">{{error()}}</ui-alert>
 
       <div class="pro-grid-3" style="gap:16px">
 
@@ -59,11 +60,11 @@ import { CardComponent, BtnComponent, AlertComponent } from '../../shared/compon
             <div *ngIf="geoRefs().length===0" style="padding:20px;text-align:center;color:var(--text-3);font-size:13px;border:1px dashed var(--border-1);border-radius:12px">Aucun code géo</div>
           </div>
           <form (ngSubmit)="createGeo()" style="display:flex;gap:8px">
-            <input placeholder="Code" [(ngModel)]="newGeo.code" name="gcode" required
-              style="width:90px;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1);font-family:var(--mono)"/>
-            <input placeholder="Libellé…" [(ngModel)]="newGeo.libelle" name="glibelle" required
-              style="flex:1;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)"/>
-            <ui-btn size="sm" [loading]="geoLoading()" [disabled]="!newGeo.code||!newGeo.libelle">
+            <input placeholder="Code" [(ngModel)]="newGeo.code" name="gcode" required maxlength="10"
+              class="pro-input" style="width:90px;font-family:var(--mono)"/>
+            <input placeholder="Libellé…" [(ngModel)]="newGeo.libelle" name="glibelle" required maxlength="200"
+              class="pro-input" style="flex:1"/>
+            <ui-btn size="sm" [loading]="geoLoading()" [disabled]="geoLoading() || isGeoInvalid()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
             </ui-btn>
           </form>
@@ -92,11 +93,11 @@ import { CardComponent, BtnComponent, AlertComponent } from '../../shared/compon
             <div *ngIf="analyticRefs().length===0" style="padding:20px;text-align:center;color:var(--text-3);font-size:13px;border:1px dashed var(--border-1);border-radius:12px">Aucun code analytique</div>
           </div>
           <form (ngSubmit)="createAnalytic()" style="display:flex;gap:8px">
-            <input placeholder="Code" [(ngModel)]="newAnalytic.code" name="acode" required
-              style="width:90px;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1);font-family:var(--mono)"/>
-            <input placeholder="Libellé…" [(ngModel)]="newAnalytic.libelle" name="alibelle" required
-              style="flex:1;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)"/>
-            <ui-btn size="sm" [loading]="analyticLoading()" [disabled]="!newAnalytic.code||!newAnalytic.libelle">
+            <input placeholder="Code" [(ngModel)]="newAnalytic.code" name="acode" required maxlength="2"
+              class="pro-input" style="width:90px;font-family:var(--mono)"/>
+            <input placeholder="Libellé…" [(ngModel)]="newAnalytic.libelle" name="alibelle" required maxlength="200"
+              class="pro-input" style="flex:1"/>
+            <ui-btn size="sm" [loading]="analyticLoading()" [disabled]="analyticLoading() || isAnalyticInvalid()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
             </ui-btn>
           </form>
@@ -125,11 +126,11 @@ import { CardComponent, BtnComponent, AlertComponent } from '../../shared/compon
             <div *ngIf="natureRefs().length===0" style="padding:20px;text-align:center;color:var(--text-3);font-size:13px;border:1px dashed var(--border-1);border-radius:12px">Aucune nature</div>
           </div>
           <form (ngSubmit)="createNature()" style="display:flex;gap:8px">
-            <input placeholder="Code" [(ngModel)]="newNature.code" name="ncode" required
-              style="width:90px;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1);font-family:var(--mono)"/>
-            <input placeholder="Libellé…" [(ngModel)]="newNature.libelle" name="nlibelle" required
-              style="flex:1;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)"/>
-            <ui-btn size="sm" [loading]="natureLoading()" [disabled]="!newNature.code||!newNature.libelle">
+            <input placeholder="Code" [(ngModel)]="newNature.code" name="ncode" required maxlength="2"
+              class="pro-input" style="width:90px;font-family:var(--mono)"/>
+            <input placeholder="Libellé…" [(ngModel)]="newNature.libelle" name="nlibelle" required maxlength="200"
+              class="pro-input" style="flex:1"/>
+            <ui-btn size="sm" [loading]="natureLoading()" [disabled]="natureLoading() || isNatureInvalid()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
             </ui-btn>
           </form>
@@ -146,6 +147,7 @@ export class ReferentielsComponent implements OnInit {
   analyticLoading = signal(false);
   natureLoading = signal(false);
   success = signal('');
+  error = signal('');
   newGeo = { code: '', libelle: '' };
   newAnalytic = { code: '', libelle: '' };
   newNature = { code: '', libelle: '' };
@@ -160,16 +162,41 @@ export class ReferentielsComponent implements OnInit {
     this.api.getNatureRefs().then(r => this.natureRefs.set(this.api.extractList((r as any).data || r))).catch(() => {});
   }
 
+  isGeoInvalid(): boolean {
+    const code = this.newGeo.code.trim().toUpperCase();
+    const label = this.newGeo.libelle.trim();
+    return !code || code.length > 10 || !label || label.length > 200
+      || this.geoRefs().some(item => String(item.geoCode).toUpperCase() === code);
+  }
+
+  isAnalyticInvalid(): boolean {
+    const code = this.newAnalytic.code.trim().toUpperCase();
+    const label = this.newAnalytic.libelle.trim();
+    return !code || code.length > 2 || !label || label.length > 200
+      || this.analyticRefs().some(item => String(item.analyticCode).toUpperCase() === code);
+  }
+
+  isNatureInvalid(): boolean {
+    const code = this.newNature.code.trim().toUpperCase();
+    const label = this.newNature.libelle.trim();
+    return !code || code.length > 2 || !label || label.length > 200
+      || this.natureRefs().some(item => String(item.natureCode).toUpperCase() === code);
+  }
+
   async createGeo() {
-    if (!this.newGeo.code || !this.newGeo.libelle) return;
+    if (this.isGeoInvalid()) {
+      this.error.set("Le code géographique doit être unique (10 caractères maximum) et le libellé est requis.");
+      return;
+    }
+    this.error.set('');
     this.geoLoading.set(true);
     try {
-      await this.api.createGeoRef({ geoCode: this.newGeo.code, libelle: this.newGeo.libelle });
+      await this.api.createGeoRef({ geoCode: this.newGeo.code.trim().toUpperCase(), libelle: this.newGeo.libelle.trim() });
       this.newGeo = { code: '', libelle: '' };
       const r = await this.api.getGeoRefs();
       this.geoRefs.set(this.api.extractList((r as any).data || r));
       this.showSuccess('Code géographique ajouté');
-    } catch (e: any) { alert(e.message); }
+    } catch (e: any) { this.error.set(e.message || "Impossible d'ajouter le code géographique."); }
     finally { this.geoLoading.set(false); }
   }
 
@@ -179,15 +206,19 @@ export class ReferentielsComponent implements OnInit {
   }
 
   async createAnalytic() {
-    if (!this.newAnalytic.code || !this.newAnalytic.libelle) return;
+    if (this.isAnalyticInvalid()) {
+      this.error.set("Le code analytique doit être unique (2 caractères maximum) et le libellé est requis.");
+      return;
+    }
+    this.error.set('');
     this.analyticLoading.set(true);
     try {
-      await this.api.createAnalyticRef({ analyticCode: this.newAnalytic.code, libelle: this.newAnalytic.libelle });
+      await this.api.createAnalyticRef({ analyticCode: this.newAnalytic.code.trim().toUpperCase(), libelle: this.newAnalytic.libelle.trim() });
       this.newAnalytic = { code: '', libelle: '' };
       const r = await this.api.getAnalyticRefs();
       this.analyticRefs.set(this.api.extractList((r as any).data || r));
       this.showSuccess('Code analytique ajouté');
-    } catch (e: any) { alert(e.message); }
+    } catch (e: any) { this.error.set(e.message || "Impossible d'ajouter le code analytique."); }
     finally { this.analyticLoading.set(false); }
   }
 
@@ -197,15 +228,19 @@ export class ReferentielsComponent implements OnInit {
   }
 
   async createNature() {
-    if (!this.newNature.code || !this.newNature.libelle) return;
+    if (this.isNatureInvalid()) {
+      this.error.set("Le code nature doit être unique (2 caractères maximum) et le libellé est requis.");
+      return;
+    }
+    this.error.set('');
     this.natureLoading.set(true);
     try {
-      await this.api.createNatureRef({ natureCode: this.newNature.code, libelle: this.newNature.libelle });
+      await this.api.createNatureRef({ natureCode: this.newNature.code.trim().toUpperCase(), libelle: this.newNature.libelle.trim() });
       this.newNature = { code: '', libelle: '' };
       const r = await this.api.getNatureRefs();
       this.natureRefs.set(this.api.extractList((r as any).data || r));
       this.showSuccess('Nature comptable ajoutée');
-    } catch (e: any) { alert(e.message); }
+    } catch (e: any) { this.error.set(e.message || "Impossible d'ajouter la nature comptable."); }
     finally { this.natureLoading.set(false); }
   }
 
