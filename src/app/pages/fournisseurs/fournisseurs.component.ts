@@ -22,7 +22,7 @@ import { DataTableComponent, ModalComponent, BtnComponent, AlertComponent } from
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-text-4" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
             <input placeholder="Rechercher..." [(ngModel)]="search" class="pro-input pl-9 h-9 text-text-1" />
           </div>
-          <ui-btn (click)="showCreate.set(true)">
+          <ui-btn (click)="openCreate()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
             Ajouter
           </ui-btn>
@@ -47,40 +47,45 @@ import { DataTableComponent, ModalComponent, BtnComponent, AlertComponent } from
         </div>
       </div>
 
-      <ui-modal [open]="showCreate()" (close)="showCreate.set(false);createError.set('')" title="Nouveau fournisseur" [width]="500">
-        <div style="display:flex;flex-direction:column;gap:24px">
+      <ui-modal [open]="showCreate()" (close)="closeCreate()" title="Nouveau fournisseur"
+        eyebrow="Référentiel partenaires"
+        subtitle="Renseignez les coordonnées du fournisseur ou du prestataire."
+        tone="emerald" [showFooter]="true" [fitViewport]="true"
+        [bodyPadding]="'20px 22px'" [width]="560">
+        <div class="form-modal-stack">
           <ui-alert *ngIf="createError()" type="error">{{createError()}}</ui-alert>
 
           <div class="pro-field">
             <label class="pro-label">Nom du fournisseur *</label>
-            <input placeholder="Raison sociale…" [(ngModel)]="form.nom" class="pro-input"/>
+            <input maxlength="150" required placeholder="Raison sociale…" [(ngModel)]="form.nom" class="pro-input"/>
           </div>
 
           <div class="pro-grid-2">
             <div class="pro-field">
               <label class="pro-label">Email</label>
-              <input type="email" placeholder="contact@fournisseur.com" [(ngModel)]="form.email" class="pro-input"/>
+              <input type="email" maxlength="100" placeholder="contact@fournisseur.com" [(ngModel)]="form.email" class="pro-input"/>
+              <span *ngIf="emailInvalid()" class="form-field-error">Saisissez une adresse e-mail valide.</span>
             </div>
             <div class="pro-field">
               <label class="pro-label">Téléphone</label>
-              <input placeholder="+221 77 000 00 00" [(ngModel)]="form.telephone" class="pro-input"/>
+              <input type="tel" maxlength="20" placeholder="+221 77 000 00 00" [(ngModel)]="form.telephone" class="pro-input"/>
             </div>
           </div>
 
           <div class="pro-field">
             <label class="pro-label">Adresse</label>
-            <input placeholder="Adresse complète…" [(ngModel)]="form.adresse" class="pro-input"/>
+            <input maxlength="255" placeholder="Adresse complète…" [(ngModel)]="form.adresse" class="pro-input"/>
           </div>
 
           <div class="pro-field">
             <label class="pro-label">Personne de contact</label>
-            <input placeholder="Nom du contact principal…" [(ngModel)]="form.contactName" class="pro-input"/>
+            <input maxlength="100" placeholder="Nom du contact principal…" [(ngModel)]="form.contactName" class="pro-input"/>
           </div>
 
-          <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px">
-            <ui-btn variant="ghost" (click)="showCreate.set(false);createError.set('')">Annuler</ui-btn>
-            <ui-btn (click)="create()" [loading]="creating()" [disabled]="creating()||!form.nom">Créer</ui-btn>
-          </div>
+        </div>
+        <div modal-footer class="form-modal-actions">
+          <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
+          <ui-btn (click)="create()" [loading]="creating()" [disabled]="creating() || isFormInvalid()">Créer le fournisseur</ui-btn>
         </div>
       </ui-modal>
     </div>
@@ -95,6 +100,32 @@ export class FournisseursComponent implements OnInit {
   success = signal('');
   search = '';
   form = { nom: '', email: '', telephone: '', adresse: '', contactName: '' };
+
+  openCreate(): void {
+    this.createError.set('');
+    this.form = { nom: '', email: '', telephone: '', adresse: '', contactName: '' };
+    this.showCreate.set(true);
+  }
+
+  closeCreate(): void {
+    this.showCreate.set(false);
+    this.createError.set('');
+  }
+
+  emailInvalid(): boolean {
+    const email = this.form.email.trim();
+    return !!email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+  }
+
+  isFormInvalid(): boolean {
+    return !this.form.nom.trim()
+      || this.form.nom.trim().length > 150
+      || this.emailInvalid()
+      || this.form.email.length > 100
+      || this.form.telephone.length > 20
+      || this.form.adresse.length > 255
+      || this.form.contactName.length > 100;
+  }
 
   filtered = () => this.data().filter(f =>
     !this.search || [f.nom, f.email, f.telephone, f.contactName]
@@ -117,9 +148,19 @@ export class FournisseursComponent implements OnInit {
   }
 
   async create() {
+    if (this.isFormInvalid()) {
+      this.createError.set("Vérifiez le nom du fournisseur et le format de l'e-mail.");
+      return;
+    }
     this.creating.set(true); this.createError.set('');
     try {
-      await this.api.createFournisseur(this.form);
+      await this.api.createFournisseur({
+        nom: this.form.nom.trim(),
+        email: this.form.email.trim() || null,
+        telephone: this.form.telephone.trim() || null,
+        adresse: this.form.adresse.trim() || null,
+        contactName: this.form.contactName.trim() || null
+      });
       this.showCreate.set(false);
       this.form = { nom: '', email: '', telephone: '', adresse: '', contactName: '' };
       this.success.set('Fournisseur créé avec succès');
