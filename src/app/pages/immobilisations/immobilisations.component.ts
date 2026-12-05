@@ -369,7 +369,7 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
             <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
             <ui-btn *ngIf="createStep() > 1" variant="surface" (click)="previousCreateStep()">Précédent</ui-btn>
             <ui-btn *ngIf="createStep() < 3" (click)="nextCreateStep()" [disabled]="isCreateStepInvalid()">Suivant</ui-btn>
-            <ui-btn *ngIf="createStep() === 3" (click)="create()" [disabled]="creating() || (!editingId() && (!form.geoCode || !form.analyticCode || !form.natureCode)) || !form.libelle || !form.dateAcquisition || !form.valeur || isFinancialFormInvalid()" [loading]="creating()">
+            <ui-btn *ngIf="createStep() === 3" (click)="create()" [disabled]="creating() || isEntireFormInvalid()" [loading]="creating()">
               {{ editingId() ? 'Enregistrer les modifications' : 'Enregistrer l\'actif' }}
             </ui-btn>
           </div>
@@ -895,6 +895,28 @@ export class ImmobilisationsComponent implements OnInit {
     this.editingId.set(null);
     this.createError.set('');
     this.createStep.set(1);
+    this.form = {
+      geoCode: '',
+      locationId: null,
+      siteId: null,
+      buildingId: null,
+      floorId: null,
+      analyticCode: '',
+      natureCode: '',
+      libelle: '',
+      description: '',
+      dateAcquisition: '',
+      valeur: '',
+      tauxAmortissement: '',
+      methodeAmortissement: 'LINEAIRE',
+      totalUnitesOeuvre: '',
+      clearLocation: false,
+      fournisseurId: ''
+    };
+    this.selectedSiteId.set(null);
+    this.selectedBuildingId.set(null);
+    this.selectedFloorId.set(null);
+    this.selectedLocalId.set(null);
     this.showCreate.set(true);
   }
 
@@ -931,6 +953,24 @@ export class ImmobilisationsComponent implements OnInit {
       || this.isFinancialFormInvalid();
   }
 
+  isEntireFormInvalid(): boolean {
+    const identityInvalid = !this.form.libelle.trim()
+      || this.form.libelle.trim().length > 200
+      || this.form.description.length > 500;
+    const locationInvalid = !this.editingId() && (
+      !this.selectedSiteId()
+      || !this.selectedBuildingId()
+      || !this.selectedFloorId()
+      || !this.selectedLocalId()
+      || !this.form.geoCode
+      || !this.form.analyticCode
+      || this.form.analyticCode.length > 2
+      || !this.form.natureCode
+      || this.form.natureCode.length > 2
+    );
+    return identityInvalid || locationInvalid || this.isFinancialFormInvalid();
+  }
+
   nextCreateStep() {
     if (this.isCreateStepInvalid()) {
       this.createError.set("Complétez les champs obligatoires avant de passer à l'étape suivante.");
@@ -938,11 +978,21 @@ export class ImmobilisationsComponent implements OnInit {
     }
     this.createError.set('');
     this.createStep.update(step => Math.min(3, step + 1));
+    this.scrollCreateFormToTop();
   }
 
   previousCreateStep() {
     this.createError.set('');
     this.createStep.update(step => Math.max(1, step - 1));
+    this.scrollCreateFormToTop();
+  }
+
+  private scrollCreateFormToTop(): void {
+    if (typeof document === 'undefined') return;
+    setTimeout(() => {
+      const modalBody = document.querySelector('.ui-modal-shell .ui-modal-body') as HTMLElement | null;
+      modalBody?.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 0);
   }
 
   onAmortizationMethodChange(method: string): void {
@@ -1034,7 +1084,7 @@ export class ImmobilisationsComponent implements OnInit {
   }
 
   async create() {
-    if (this.isCreateStepInvalid() || this.isFinancialFormInvalid()) {
+    if (this.isEntireFormInvalid()) {
       this.createError.set("Vérifiez les champs obligatoires et les paramètres d'amortissement avant l'enregistrement.");
       return;
     }

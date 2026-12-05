@@ -3993,3 +3993,97 @@ h1.page-title,
   .form-modal-actions ui-btn { width: 100%; }
   .form-context-heading { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Harmonisation transversale des formulaires et fenêtres modales */
+.ui-modal-shell,
+.ui-modal-header,
+.ui-modal-body,
+.ui-modal-footer {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.ui-modal-body > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-modal-body .form-modal-stack,
+.ui-modal-body .amort-create-form,
+.ui-modal-body .asset-create-form {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.ui-modal-body .pro-field,
+.ui-modal-body .pro-grid-2,
+.ui-modal-body .pro-grid-3,
+.ui-modal-body .pro-grid-4,
+.ui-modal-body .form-modal-grid,
+.ui-modal-body .location-form-grid {
+  min-width: 0;
+}
+
+.ui-modal-body .pro-input,
+.ui-modal-body .pro-select,
+.ui-modal-body .pro-textarea,
+.form-modal-stack .pro-input,
+.form-modal-stack .pro-select,
+.form-modal-stack .pro-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+}
+
+.ui-modal-body .pro-textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.ui-modal-footer {
+  flex-wrap: wrap;
+}
+
+.ui-modal-footer ui-btn,
+.form-modal-actions ui-btn,
+.asset-create-navigation ui-btn,
+.amort-create-footer ui-btn {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .ui-modal-body [style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .ui-modal-body .pro-grid-2,
+  .ui-modal-body .pro-grid-3,
+  .ui-modal-body .pro-grid-4,
+  .ui-modal-body .form-modal-grid,
+  .ui-modal-body .location-form-grid,
+  .ui-modal-body .asset-create-location-grid,
+  .ui-modal-body .asset-create-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .ui-modal-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .ui-modal-footer ui-btn {
+    width: 100%;
+  }
+
+  .ui-modal-body {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
