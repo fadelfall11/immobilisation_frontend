@@ -164,6 +164,7 @@ import { DataTableComponent, ModalComponent, BtnComponent, AlertComponent } from
             Enregistrer l'amortissement
           </ui-btn>
         </div>
+      </ui-modal>
 
     </div>
   `
