@@ -3811,3 +3811,172 @@ h1.page-title,
   .amort-create-footer ui-btn { width: 100%; }
   .amort-asset-summary-heading { flex-direction: column; }
 }
+
+
+/* Formulaires métier : grille, contexte, états et actions normalisés */
+.form-modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+.form-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.form-modal-full { grid-column: 1 / -1; }
+.form-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.form-modal-stack .pro-field { min-width: 0; }
+.form-modal-stack .pro-input,
+.form-modal-stack .pro-select,
+.form-modal-stack .pro-textarea {
+  width: 100%;
+  min-width: 0;
+}
+.form-field-help {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-3);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.form-field-error {
+  display: block;
+  margin-top: 3px;
+  color: var(--red);
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.form-context-card {
+  overflow: hidden;
+  border: 1px solid var(--accent-border);
+  border-radius: 13px;
+  background: var(--accent-soft);
+}
+.form-context-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--accent-border);
+}
+.form-context-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.form-context-eyebrow {
+  color: var(--accent-hover);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.form-context-heading strong {
+  overflow-wrap: anywhere;
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 750;
+}
+.form-context-code {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+.form-context-value {
+  flex: 0 0 auto;
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.form-context-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 10px 15px;
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+.form-context-meta strong { color: var(--text-1); font-weight: 700; }
+.form-section-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--bg-panel);
+}
+.form-section-heading {
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 750;
+}
+.form-status-note,
+.form-warning-note,
+.form-error-note,
+.form-info-note {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.form-status-note {
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  background: var(--surface-1);
+}
+.form-warning-note {
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+.form-error-note {
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  background: var(--red-soft);
+}
+.form-info-note {
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  background: var(--surface-1);
+}
+.form-calculation-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  color: var(--text-2);
+  background: var(--green-soft);
+  font-size: 11px;
+}
+.form-calculation-preview strong {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.form-calculation-preview strong.is-negative { color: var(--red); }
+@media (max-width: 640px) {
+  .form-modal-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-modal-full { grid-column: auto; }
+  .form-modal-actions { display: grid; grid-template-columns: 1fr; }
+  .form-modal-actions ui-btn { width: 100%; }
+  .form-context-heading { align-items: flex-start; flex-direction: column; }
+}
