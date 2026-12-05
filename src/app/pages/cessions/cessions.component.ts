@@ -31,7 +31,7 @@ function badge(text: string, color: string) {
             <h1 class="page-title">Cessions & sorties</h1>
             <p class="page-subtitle">Suivez les cessions, rebuts, dons et sinistres avec une lecture plus exécutive des impacts financiers.</p>
           </div>
-          <ui-btn size="lg" (click)="showCreate.set(true)" [extraStyle]="{borderRadius:'16px'}">
+          <ui-btn size="lg" (click)="openCreate()" [extraStyle]="{borderRadius:'16px'}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="16" height="16"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
             Nouvelle sortie
           </ui-btn>
@@ -206,6 +206,23 @@ export class CessionsComponent implements OnInit {
     return Number.isFinite(amount)
       ? amount.toLocaleString('fr-FR', { maximumFractionDigits: 2 })
       : '0';
+  }
+
+  openCreate(): void {
+    this.form = {
+      immobilisationId: '',
+      typeSortie: '',
+      dateCession: this.today,
+      prixCession: '',
+      motif: '',
+      documentRef: ''
+    };
+    this.assetCheckLoading.set(false);
+    this.assetManualAmortExists.set(false);
+    this.assetMissingPlan.set(false);
+    this.assetCheckError.set('');
+    this.createError.set('');
+    this.showCreate.set(true);
   }
 
   closeCreate(): void {
