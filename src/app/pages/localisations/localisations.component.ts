@@ -457,8 +457,10 @@ function badgeColor(type: LocationType): string {
         subtitle="Configurez les codes, la hiérarchie et le rattachement géographique de vos emplacements."
         tone="indigo"
         [showFooter]="true"
+        [fitViewport]="true"
+        [bodyPadding]="'20px 22px'"
         [width]="760">
-        <div style="display:flex;flex-direction:column;gap:22px">
+        <div class="form-modal-stack">
           <ui-alert *ngIf="formError()" type="error">{{ formError() }}</ui-alert>
 
           <div class="hint-box">
@@ -468,11 +470,11 @@ function badgeColor(type: LocationType): string {
           <div class="location-form-grid">
             <div class="pro-field">
               <label class="pro-label">Code *</label>
-              <input class="pro-input" [(ngModel)]="form.code" placeholder="Ex: ABJ-SI-01" />
+              <input class="pro-input" [(ngModel)]="form.code" maxlength="50" required placeholder="Ex: ABJ-SI-01" />
             </div>
             <div class="pro-field">
               <label class="pro-label">Libellé *</label>
-              <input class="pro-input" [(ngModel)]="form.label" placeholder="Ex: Siège Abidjan" />
+              <input class="pro-input" [(ngModel)]="form.label" maxlength="160" required placeholder="Ex: Siège Abidjan" />
             </div>
             <div class="pro-field">
               <label class="pro-label">Type *</label>
@@ -492,20 +494,20 @@ function badgeColor(type: LocationType): string {
                 Code géographique
                 <span *ngIf="form.locationType === 'SITE'">*</span>
               </label>
-              <input class="pro-input" [(ngModel)]="form.geoCode" placeholder="Ex: ABJ" />
+              <input class="pro-input" [(ngModel)]="form.geoCode" maxlength="10" [required]="form.locationType === 'SITE'" placeholder="Ex: ABJ" />
             </div>
             <div class="pro-field">
               <label class="pro-label">Ordre d'affichage</label>
-              <input class="pro-input" type="number" [ngModel]="form.sortOrder" (ngModelChange)="form.sortOrder = numInput($event)" placeholder="0" />
+              <input class="pro-input" type="number" min="0" step="1" [ngModel]="form.sortOrder" (ngModelChange)="form.sortOrder = numInput($event)" placeholder="0" />
             </div>
           </div>
 
-          <div modal-footer style="display:flex;gap:12px;justify-content:flex-end;width:100%">
-            <ui-btn variant="ghost" (click)="closeForm()">Annuler</ui-btn>
-            <ui-btn (click)="save()" [loading]="saving()" [disabled]="!canSave()">
-              {{ editingId() ? 'Enregistrer les modifications' : 'Créer la localisation' }}
-            </ui-btn>
-          </div>
+        </div>
+        <div modal-footer class="form-modal-actions">
+          <ui-btn variant="ghost" (click)="closeForm()">Annuler</ui-btn>
+          <ui-btn (click)="save()" [loading]="saving()" [disabled]="saving() || !canSave()">
+            {{ editingId() ? 'Enregistrer les modifications' : 'Créer la localisation' }}
+          </ui-btn>
         </div>
       </ui-modal>
     </div>
@@ -745,16 +747,19 @@ export class LocalisationsComponent implements OnInit {
   }
 
   canSave(): boolean {
-    const hasBase = !!this.form.code.trim() && !!this.form.label.trim();
-    if (!hasBase) return false;
-    
-    if (this.form.locationType === 'SITE') {
-      return !!this.form.geoCode?.trim();
-    }
-    
+    const code = this.form.code.trim();
+    const label = this.form.label.trim();
+    const geoCode = this.form.geoCode?.trim() || '';
+    const order = Number(this.form.sortOrder);
+    if (!code || code.length > 50 || !label || label.length > 160) return false;
+    if (!['SITE', 'BUILDING', 'FLOOR', 'ROOM'].includes(this.form.locationType)) return false;
+    if (geoCode.length > 10 || !Number.isInteger(order) || order < 0) return false;
+
+    if (this.form.locationType === 'SITE') return !!geoCode;
     const expectedParent = this.parentTypeFor(this.form.locationType);
-    if (!expectedParent) return true;
-    return this.form.parentId != null;
+    if (!expectedParent) return false;
+    return this.form.parentId != null
+      && this.parentOptions().some(item => item.id === this.form.parentId);
   }
 
   async save() {
