@@ -560,7 +560,7 @@ export class AdministrationComponent implements OnInit {
 
   emailInvalid(): boolean {
     const email = this.form.email.trim();
-    return !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+    return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
   isCreateInvalid(): boolean {
