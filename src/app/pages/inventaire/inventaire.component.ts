@@ -248,10 +248,16 @@ export class InventaireComponent implements OnInit {
     this.createError.set('');
   }
 
+  isValidDate(value: string): boolean {
+    if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(value)) return false;
+    const parsed = new Date(value + 'T00:00:00Z');
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  }
+
   isSessionFormInvalid(): boolean {
     return !this.form.libelle.trim()
       || this.form.libelle.trim().length > 200
-      || !/^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$/.test(this.form.dateDebut)
+      || !this.isValidDate(this.form.dateDebut)
       || this.form.dateDebut > this.today;
   }
 
