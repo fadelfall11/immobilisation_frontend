@@ -229,7 +229,10 @@ export class PlanAmortissementComponent implements OnInit {
   }
 
   async saveUnits() {
-    if (!this.selectedId || this.unitsForm.unitesRealisees === '') return;
+    if (!this.selectedId || this.unitsInvalid()) {
+      this.error.set("Vérifiez l'exercice et le nombre d'unités réellement consommées avant l'enregistrement.");
+      return;
+    }
     this.savingUnits.set(true);
     this.error.set('');
     try {
