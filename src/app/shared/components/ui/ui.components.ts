@@ -349,6 +349,10 @@ export class TableComponent {
       background: var(--bg-panel);
       box-shadow: var(--shadow-xl);
     }
+    .ui-modal-shell.ui-modal-fit-viewport {
+      height: calc(100dvh - 48px);
+      max-height: calc(100dvh - 48px);
+    }
     .ui-modal-accent {
       position: absolute;
       inset: 0 auto auto 0;
@@ -411,9 +415,11 @@ export class TableComponent {
     }
     .ui-modal-body {
       min-height: 0;
-      flex: 1 1 auto;
+      flex: 1 1 0;
+      min-height: 0;
       overflow-y: auto;
       overscroll-behavior: contain;
+      scrollbar-gutter: stable;
       padding: 20px;
     }
     .ui-modal-footer {
@@ -444,6 +450,7 @@ export class TableComponent {
   template: `
     <div *ngIf="open" class="ui-modal-overlay fade-in" (click)="onBackdropClick()">
       <div class="ui-modal-shell scale-in"
+        [class.ui-modal-fit-viewport]="fitViewport"
         [ngStyle]="shellStyle"
         role="dialog"
         aria-modal="true"
@@ -493,6 +500,7 @@ export class ModalComponent implements OnDestroy {
   @Input() eyebrow = '';
   @Input() tone: 'indigo'|'emerald'|'amber'|'rose'|'slate' = 'indigo';
   @Input() bodyPadding = '20px';
+  @Input() fitViewport = false;
   @Input() showFooter = false;
   @Input() closeOnBackdrop = true;
   @Input() closeOnEscape = true;
