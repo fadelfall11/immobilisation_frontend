@@ -17,7 +17,7 @@ const NORMES = ['IFRS', 'PCG'];
           <h1 class="page-title">Réévaluations d’actifs</h1>
           <p class="page-subtitle">Mise à jour de la juste valeur des immobilisations selon les normes comptables.</p>
         </div>
-        <ui-btn size="lg" (click)="showCreate.set(true)" [extraStyle]="{borderRadius:'16px'}">
+        <ui-btn size="lg" (click)="openCreate()" [extraStyle]="{borderRadius:'16px'}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="16" height="16"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
           Nouvelle réévaluation
         </ui-btn>
@@ -31,7 +31,7 @@ const NORMES = ['IFRS', 'PCG'];
       </ui-card>
 
       <!-- MODAL -->
-      <ui-modal [open]="showCreate()" (close)="showCreate.set(false);createError.set('')"
+      <ui-modal [open]="showCreate()" (close)="closeCreate()"
         title="Nouvelle réévaluation"
         eyebrow="Comité de valorisation"
         subtitle="Cadrez la mise à jour de valeur avec la norme appliquée, les montants comparés et la justification associée."
@@ -40,9 +40,10 @@ const NORMES = ['IFRS', 'PCG'];
         visualTitle="Décision documentée"
         visualSubtitle="Une présentation nette pour les arbitrages et la conformité"
         [showFooter]="true"
+        [fitViewport]="true"
         [bodyPadding]="'20px 22px'"
-        [width]="640">
-        <div style="display:flex;flex-direction:column;gap:20px">
+        [width]="680">
+        <div class="form-modal-stack">
           <div class="pro-grid-2" style="gap:14px">
             <div class="modal-summary-card" style="background:linear-gradient(180deg, rgba(251,191,36,0.12), rgba(251,191,36,0.04)), rgba(4,10,24,0.55);border-color:rgba(251,191,36,0.18)">
               <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#fde68a;margin-bottom:8px">Conformite</div>
@@ -63,7 +64,7 @@ const NORMES = ['IFRS', 'PCG'];
             <select [(ngModel)]="form.immobilisationId"
               class="pro-select">
               <option value="">Sélectionner un actif…</option>
-              <option *ngFor="let i of immobils()" [value]="i.id">{{i.codeFull}} – {{i.libelle}}</option>
+              <option *ngFor="let i of immobils()" [value]="i.id" [disabled]="i.etat === 'CEDE'">{{i.codeFull}} – {{i.libelle}}</option>
             </select>
           </div>
 
@@ -78,27 +79,48 @@ const NORMES = ['IFRS', 'PCG'];
             </div>
             <div class="pro-field">
               <label class="pro-label">Date de réévaluation *</label>
-              <input type="date" [max]="today" [(ngModel)]="form.dateReevaluation"
-                class="pro-input"/>
+              <input type="date" [min]="selectedAsset()?.dateAcquisition || null" [max]="maxAllowedDate()"
+                [(ngModel)]="form.dateReevaluation" class="pro-input"/>
             </div>
           </div>
 
           <div class="pro-field">
             <label class="pro-label">Nouvelle valeur nette (XOF) *</label>
-            <input type="number" min="0.01" step="0.01" placeholder="0" [(ngModel)]="form.nouvelleValeur"
+            <input type="number" min="0" step="0.01" placeholder="Ex. 1250000" [(ngModel)]="form.nouvelleValeur"
               class="pro-input"/>
           </div>
 
           <div class="pro-field">
             <label class="pro-label">Commentaire</label>
-            <textarea placeholder="Justification de la réévaluation…" [(ngModel)]="form.commentaire"
+            <textarea maxlength="1000" rows="3" placeholder="Justification de la réévaluation…" [(ngModel)]="form.commentaire"
               class="pro-textarea"></textarea>
+            <span class="form-field-help">{{form.commentaire.length}} / 1 000 caractères</span>
           </div>
 
-          <div modal-footer style="display:flex;gap:12px;justify-content:flex-end;width:100%">
-            <ui-btn variant="ghost" (click)="showCreate.set(false);createError.set('')">Annuler</ui-btn>
-            <ui-btn (click)="create()" [loading]="creating()" [disabled]="creating()||isFormInvalid()">Confirmer</ui-btn>
+          <div *ngIf="selectedAsset() as asset" class="form-context-card">
+            <div class="form-context-heading">
+              <div>
+                <span class="form-context-eyebrow">Valeur actuelle</span>
+                <strong>{{asset.libelle}}</strong>
+                <span class="form-context-code">{{asset.codeFull}}</span>
+              </div>
+              <span class="form-context-value">{{formatMoney(asset.valeur)}} XOF</span>
+            </div>
+            <div class="form-context-meta">
+              <span>Acquisition : <strong>{{asset.dateAcquisition ? (asset.dateAcquisition | date:'dd/MM/yyyy') : '—'}}</strong></span>
+              <span>Dernière réévaluation : <strong>{{lastReevaluationDate() ? (lastReevaluationDate() | date:'dd/MM/yyyy') : 'Aucune'}}</strong></span>
+            </div>
           </div>
+          <div *ngIf="form.nouvelleValeur !== '' && selectedAsset()" class="form-calculation-preview">
+            <span>Écart de réévaluation estimé</span>
+            <strong [class.is-negative]="estimatedDifference() < 0">
+              {{estimatedDifference() > 0 ? '+' : ''}}{{formatMoney(estimatedDifference())}} XOF
+            </strong>
+          </div>
+        </div>
+        <div modal-footer class="form-modal-actions">
+          <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
+          <ui-btn (click)="create()" [loading]="creating()" [disabled]="creating() || isFormInvalid()">Enregistrer la réévaluation</ui-btn>
         </div>
       </ui-modal>
     </div>
@@ -131,14 +153,74 @@ export class ReevaluationsComponent implements OnInit {
 
   constructor(private api: ApiService) {}
 
+  selectedAsset(): any | null {
+    return this.immobils().find(item => String(item.id) === String(this.form.immobilisationId)) || null;
+  }
+
+  lastReevaluationDate(): string | null {
+    const rows = this.data()
+      .filter(item => String(item.immobilisationId) === String(this.form.immobilisationId))
+      .map(item => String(item.dateReevaluation || '').slice(0, 10))
+      .filter(Boolean)
+      .sort();
+    return rows.length ? rows[rows.length - 1] : null;
+  }
+
+  maxAllowedDate(): string {
+    const latest = this.lastReevaluationDate();
+    return latest && latest < this.today ? this.today : this.today;
+  }
+
+  formatMoney(value: any): string {
+    const amount = Number(value);
+    return Number.isFinite(amount)
+      ? amount.toLocaleString('fr-FR', { maximumFractionDigits: 2 })
+      : '0';
+  }
+
+  estimatedDifference(): number {
+    const current = Number(this.selectedAsset()?.valeur);
+    const next = Number(this.form.nouvelleValeur);
+    return Number.isFinite(current) && Number.isFinite(next) ? next - current : 0;
+  }
+
+  openCreate(): void {
+    this.form = {
+      immobilisationId: '',
+      normeAppliquee: '',
+      dateReevaluation: this.today,
+      nouvelleValeur: '',
+      commentaire: ''
+    };
+    this.createError.set('');
+    this.showCreate.set(true);
+  }
+
+  closeCreate(): void {
+    this.showCreate.set(false);
+    this.createError.set('');
+  }
+
   isFormInvalid(): boolean {
+    const asset = this.selectedAsset();
     const newValue = Number(this.form.nouvelleValeur);
-    return !this.form.immobilisationId
-      || !this.form.normeAppliquee
+    const acquisitionDate = asset?.dateAcquisition ? String(asset.dateAcquisition).slice(0, 10) : '';
+    const latestDate = this.lastReevaluationDate();
+
+    return !asset
+      || asset.etat === 'CEDE'
+      || !this.normes.includes(this.form.normeAppliquee)
       || !this.form.dateReevaluation
       || this.form.dateReevaluation > this.today
+      || (!!acquisitionDate && this.form.dateReevaluation < acquisitionDate)
+      || (!!latestDate && this.form.dateReevaluation < latestDate)
+      || this.data().some(item =>
+        String(item.immobilisationId) === String(this.form.immobilisationId)
+        && item.dateReevaluation === this.form.dateReevaluation)
+      || this.form.nouvelleValeur === ''
       || !Number.isFinite(newValue)
-      || newValue <= 0;
+      || newValue < 0
+      || this.form.commentaire.length > 1000;
   }
 
   ngOnInit() {
@@ -152,6 +234,10 @@ export class ReevaluationsComponent implements OnInit {
   }
 
   async create() {
+    if (this.isFormInvalid()) {
+      this.createError.set("Vérifiez le bien, la norme, la date et la nouvelle valeur avant d'enregistrer.");
+      return;
+    }
     this.creating.set(true); this.createError.set('');
     try {
       await this.api.createReevaluation({
