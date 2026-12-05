@@ -201,14 +201,18 @@ export class PlanAmortissementComponent implements OnInit {
 
   remainingUnits(): number {
     const total = Number(this.selectedAsset()?.totalUnitesOeuvre);
-    const used = this.plan().reduce((sum, row) => sum + (Number(row.unitesOeuvre) || 0), 0);
-    return Number.isFinite(total) ? Math.max(0, total - used) : 0;
+    const selectedYear = Number(this.unitsForm.annee);
+    const usedBeforeYear = this.plan()
+      .filter(row => Number(row.annee) < selectedYear)
+      .reduce((sum, row) => sum + (Number(row.unitesOeuvre) || 0), 0);
+    return Number.isFinite(total) ? Math.max(0, total - usedBeforeYear) : 0;
   }
 
   unitsInvalid(): boolean {
     const units = Number(this.unitsForm.unitesRealisees);
     return this.unitsForm.unitesRealisees === ''
       || !Number.isSafeInteger(units)
+      || this.remainingUnits() <= 0
       || units < 0
       || units > this.remainingUnits()
       || !Number.isInteger(this.unitsForm.annee)
