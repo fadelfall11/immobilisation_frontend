@@ -103,7 +103,7 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="margin-right:6px"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
                 {{ showFilters() ? 'Masquer filtres' : 'Filtres avancés' }}
               </ui-btn>
-              <ui-btn (click)="showCreate.set(true)" [extraStyle]="{height:'42px',padding:'0 20px',borderRadius:'12px'}">
+              <ui-btn (click)="openCreate()" [extraStyle]="{height:'42px',padding:'0 20px',borderRadius:'12px'}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
                 Nouvelle fiche
               </ui-btn>
@@ -202,7 +202,7 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
       </div>
 
       <!-- CREATE MODAL -->
-      <ui-modal [open]="showCreate()" (close)="showCreate.set(false); createError.set(''); editingId.set(null)" [title]="getModalTitle()"
+      <ui-modal [open]="showCreate()" (close)="closeCreate()" [title]="getModalTitle()"
         [eyebrow]="editingId() ? 'Modification dossier' : 'Nouveau dossier actif'"
         subtitle="Configurez la codification, la localisation hiérarchique et les paramètres financiers du bien."
         tone="indigo"
@@ -214,21 +214,22 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
         [bodyPadding]="'18px 20px'"
         [width]="850">
         <div class="asset-create-form">
-          <!-- Simple Stepper -->
-          <div style="display:flex;gap:4px;margin-bottom:8px">
-            <div style="flex:1;height:4px;border-radius:2px;background:var(--accent)"></div>
-            <div style="flex:1;height:4px;border-radius:2px;background:var(--accent);opacity:0.3"></div>
-            <div style="flex:1;height:4px;border-radius:2px;background:var(--accent);opacity:0.3"></div>
+          <div class="asset-create-progress" aria-label="Progression du formulaire">
+            <span [class.is-active]="createStep() >= 1"></span>
+            <span [class.is-active]="createStep() >= 2"></span>
+            <span [class.is-active]="createStep() >= 3"></span>
           </div>
-          <div style="display:flex;justify-content:space-between;margin-bottom:12px">
-            <span class="text-[11px] font-bold text-text-1" style="text-transform:uppercase;letter-spacing:0.05em">Identité & Classification</span>
-            <span style="font-size:11px;font-weight:600;color:var(--text-3)">Étape 1 sur 3</span>
+          <div class="asset-create-step-meta">
+            <span class="asset-create-step-title">
+              {{ createStep() === 1 ? 'Identité du bien' : createStep() === 2 ? 'Localisation & codification' : 'Valorisation financière' }}
+            </span>
+            <span class="asset-create-step-count">Étape {{createStep()}} sur 3</span>
           </div>
 
           <ui-alert *ngIf="createError()" type="error">{{createError()}}</ui-alert>
 
           <!-- Identity -->
-          <div class="pro-section">
+          <div class="pro-section" *ngIf="createStep() === 1">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
               <div style="background:var(--blue-soft);color:var(--blue);width:32px;height:32px;border-radius:8px;display:grid;place-items:center">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
@@ -250,7 +251,7 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
           </div>
 
           <!-- Codification & Localisation -->
-          <div class="pro-section">
+          <div class="pro-section" *ngIf="createStep() === 2">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
               <div style="background:var(--blue-soft);color:var(--blue);width:32px;height:32px;border-radius:8px;display:grid;place-items:center">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -321,7 +322,7 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
           </div>
 
           <!-- Valorisation -->
-          <div class="pro-section">
+          <div class="pro-section" *ngIf="createStep() === 3">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
               <div style="background:var(--blue-soft);color:var(--blue);width:32px;height:32px;border-radius:8px;display:grid;place-items:center">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
@@ -363,8 +364,10 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
 
         </div>
         <div modal-footer class="asset-create-footer">
-            <ui-btn variant="ghost" (click)="showCreate.set(false); createError.set(''); editingId.set(null)">Annuler</ui-btn>
-            <ui-btn (click)="create()" [disabled]="creating() || (!editingId() && (!form.geoCode || !form.analyticCode || !form.natureCode)) || !form.libelle || !form.dateAcquisition || !form.valeur || isFinancialFormInvalid()" [loading]="creating()">
+            <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
+            <ui-btn *ngIf="createStep() > 1" variant="surface" (click)="previousCreateStep()">Précédent</ui-btn>
+            <ui-btn *ngIf="createStep() < 3" (click)="nextCreateStep()">Suivant</ui-btn>
+            <ui-btn *ngIf="createStep() === 3" (click)="create()" [disabled]="creating() || (!editingId() && (!form.geoCode || !form.analyticCode || !form.natureCode)) || !form.libelle || !form.dateAcquisition || !form.valeur || isFinancialFormInvalid()" [loading]="creating()">
               {{ editingId() ? 'Enregistrer les modifications' : 'Enregistrer l\'actif' }}
             </ui-btn>
         </div>
@@ -533,6 +536,7 @@ export class ImmobilisationsComponent implements OnInit {
   locations = signal<any[]>([]);
   providers = [] as any[];
   editingId = signal<number | null>(null);
+  createStep = signal(1);
 
   selectedSiteId = signal<number | null>(null);
   selectedBuildingId = signal<number | null>(null);
@@ -802,6 +806,7 @@ export class ImmobilisationsComponent implements OnInit {
     this.selected.set(null); // Ferme la modale de détail
     this.editingId.set(item.id);
     this.createError.set('');
+    this.createStep.set(1);
 
     this.form = {
       geoCode: item.geoCode || '',
@@ -881,6 +886,28 @@ export class ImmobilisationsComponent implements OnInit {
     };
     walk(rootId);
     return set;
+  }
+
+  openCreate() {
+    this.editingId.set(null);
+    this.createError.set('');
+    this.createStep.set(1);
+    this.showCreate.set(true);
+  }
+
+  closeCreate() {
+    this.showCreate.set(false);
+    this.createError.set('');
+    this.editingId.set(null);
+    this.createStep.set(1);
+  }
+
+  nextCreateStep() {
+    this.createStep.update(step => Math.min(3, step + 1));
+  }
+
+  previousCreateStep() {
+    this.createStep.update(step => Math.max(1, step - 1));
   }
 
   onSiteChange(siteId: any) {
@@ -992,6 +1019,7 @@ export class ImmobilisationsComponent implements OnInit {
       }
 
       this.showCreate.set(false);
+      this.createStep.set(1);
       this.form = {
         geoCode: '',
         locationId: null,
