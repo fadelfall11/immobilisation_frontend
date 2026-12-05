@@ -3486,6 +3486,44 @@ h1.page-title,
 }
 
 
+
+/* Assistant de saisie : progression et navigation par étapes */
+.asset-create-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 2px;
+}
+.asset-create-progress span {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-md);
+  transition: background .18s ease;
+}
+.asset-create-progress span.is-active {
+  background: var(--accent);
+}
+.asset-create-step-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+.asset-create-step-title {
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+.asset-create-step-count {
+  flex: 0 0 auto;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Formulaire de création d'immobilisation : contenu complet + actions fixes */
 .asset-create-form {
   display: flex;
