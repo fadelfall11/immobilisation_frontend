@@ -341,6 +341,8 @@ export class TableComponent {
       display: flex;
       flex-direction: column;
       width: 100%;
+      min-width: 0;
+      min-height: 0;
       max-height: calc(100dvh - 48px);
       margin: auto;
       overflow: hidden;
@@ -414,9 +416,12 @@ export class TableComponent {
       background: var(--bg-hover);
     }
     .ui-modal-body {
+      flex: 1 1 auto;
+      min-width: 0;
       min-height: 0;
-      flex: 1 1 0;
-      min-height: 0;
+      width: 100%;
+      box-sizing: border-box;
+      overflow-x: hidden;
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-gutter: stable;
@@ -424,8 +429,11 @@ export class TableComponent {
     }
     .ui-modal-footer {
       display: flex;
+      align-items: center;
       justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 10px;
+      min-width: 0;
       padding: 14px 20px;
       border-top: 1px solid var(--border);
       background: var(--surface-1);
