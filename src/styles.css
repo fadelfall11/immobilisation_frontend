@@ -3484,3 +3484,76 @@ h1.page-title,
 .legacy-table tbody tr:last-child td {
   border-bottom: 0;
 }
+
+
+/* Formulaire de création d'immobilisation : contenu complet + actions fixes */
+.asset-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding-bottom: 4px;
+}
+
+.asset-create-form .pro-section {
+  padding: 16px;
+}
+
+.asset-create-form .pro-section > div:first-child {
+  margin-bottom: 14px !important;
+}
+
+.asset-create-form .pro-field {
+  min-width: 0;
+}
+
+.asset-create-form .pro-input,
+.asset-create-form .pro-select,
+.asset-create-form .pro-textarea {
+  min-width: 0;
+  width: 100%;
+}
+
+.asset-create-location-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.asset-create-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px !important;
+}
+
+.asset-create-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .asset-create-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .asset-create-location-grid,
+  .asset-create-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .asset-create-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .asset-create-footer ui-btn {
+    width: 100%;
+  }
+}
