@@ -299,9 +299,9 @@ function generatePassword(length: number = 12): string {
               <div style="display:flex;gap:8px">
                 <input type="password" placeholder="Minimum 8 caractères" [(ngModel)]="form.motPasse" minlength="8" maxlength="100" required class="pro-input" style="flex:1"/>
                 <ui-btn variant="ghost" (click)="form.motPasse = generateSecurePassword()" [extraStyle]="{minWidth:'50px',borderRadius:'12px'}">🔄</ui-btn>
+              </div>
             </div>
           </div>
-
         </div>
         <div modal-footer class="form-modal-actions">
           <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
