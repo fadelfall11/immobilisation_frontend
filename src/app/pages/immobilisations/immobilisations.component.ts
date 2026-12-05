@@ -938,11 +938,21 @@ export class ImmobilisationsComponent implements OnInit {
     }
     this.createError.set('');
     this.createStep.update(step => Math.min(3, step + 1));
+    this.scrollCreateFormToTop();
   }
 
   previousCreateStep() {
     this.createError.set('');
     this.createStep.update(step => Math.max(1, step - 1));
+    this.scrollCreateFormToTop();
+  }
+
+  private scrollCreateFormToTop(): void {
+    if (typeof document === 'undefined') return;
+    setTimeout(() => {
+      const modalBody = document.querySelector('.ui-modal-shell .ui-modal-body') as HTMLElement | null;
+      modalBody?.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 0);
   }
 
   onAmortizationMethodChange(method: string): void {
