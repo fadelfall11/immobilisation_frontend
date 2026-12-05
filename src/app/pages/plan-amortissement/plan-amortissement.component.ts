@@ -68,18 +68,21 @@ import { TableComponent, BtnComponent, SpinnerComponent, AlertComponent, StatCar
             <div class="section-title">Dotation à l'unité d'œuvre</div>
             <div class="section-subtitle">
               Volume total : {{selectedAsset()?.totalUnitesOeuvre ?? '—'}} unités. Saisissez les consommations dans l'ordre des exercices.
+              <strong class="units-remaining-label">Restant : {{remainingUnits()}} unités</strong>
             </div>
           </div>
         </div>
         <div *ngIf="canEditPlan()" class="toolbar-row" style="align-items:flex-end;gap:16px">
           <div class="pro-field">
             <label class="pro-label">Exercice</label>
-            <input type="number" [min]="acquisitionYear()" [max]="currentYear"
+            <input type="number" [min]="acquisitionYear()" [max]="currentYear" step="1" required
               [(ngModel)]="unitsForm.annee" class="pro-input"/>
           </div>
           <div class="pro-field">
-            <label class="pro-label">Unités réellement consommées</label>
-            <input type="number" min="0" step="1" [(ngModel)]="unitsForm.unitesRealisees" class="pro-input"/>
+            <label class="pro-label">Unités réellement consommées *</label>
+            <input type="number" min="0" [max]="remainingUnits()" step="1" required
+              [(ngModel)]="unitsForm.unitesRealisees" class="pro-input"/>
+            <span class="form-field-help">Maximum autorisé pour cette année : {{remainingUnits()}} unités.</span>
           </div>
           <ui-btn (click)="saveUnits()" [loading]="savingUnits()"
             [disabled]="savingUnits() || !selectedId || unitsInvalid()">
@@ -196,12 +199,19 @@ export class PlanAmortissementComponent implements OnInit {
       : this.currentYear;
   }
 
+  remainingUnits(): number {
+    const total = Number(this.selectedAsset()?.totalUnitesOeuvre);
+    const used = this.plan().reduce((sum, row) => sum + (Number(row.unitesOeuvre) || 0), 0);
+    return Number.isFinite(total) ? Math.max(0, total - used) : 0;
+  }
+
   unitsInvalid(): boolean {
     const units = Number(this.unitsForm.unitesRealisees);
     return this.unitsForm.unitesRealisees === ''
-      || !Number.isFinite(units)
+      || !Number.isSafeInteger(units)
       || units < 0
-      || !Number.isInteger(units)
+      || units > this.remainingUnits()
+      || !Number.isInteger(this.unitsForm.annee)
       || this.unitsForm.annee < this.acquisitionYear()
       || this.unitsForm.annee > this.currentYear;
   }
