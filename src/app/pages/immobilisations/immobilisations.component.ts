@@ -344,7 +344,7 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
               </div>
               <div class="pro-field">
                 <label class="pro-label">Méthode *</label>
-                <select [(ngModel)]="form.methodeAmortissement" class="pro-select" required>
+                <select [(ngModel)]="form.methodeAmortissement" (ngModelChange)="onAmortizationMethodChange($event)" class="pro-select" required>
                   <option *ngFor="let m of methods" [value]="m">{{m.replace('_',' ')}}</option>
                 </select>
               </div>
@@ -943,6 +943,15 @@ export class ImmobilisationsComponent implements OnInit {
   previousCreateStep() {
     this.createError.set('');
     this.createStep.update(step => Math.max(1, step - 1));
+  }
+
+  onAmortizationMethodChange(method: string): void {
+    this.form.methodeAmortissement = method;
+    if (method === 'UNITE_OEUVRE') {
+      this.form.tauxAmortissement = '';
+    } else {
+      this.form.totalUnitesOeuvre = '';
+    }
   }
 
   onSiteChange(siteId: any) {
