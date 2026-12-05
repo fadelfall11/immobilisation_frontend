@@ -239,12 +239,13 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
               <div class="pro-field">
                 <label class="pro-label">Libellé de l'immobilisation *</label>
                 <input placeholder="Ex: PC portable Dell Latitude..." [(ngModel)]="form.libelle" (ngModelChange)="onLibelleChange($event)"
-                  class="pro-input"/>
+                  minlength="1" maxlength="200" required class="pro-input"/>
               </div>
               <div class="pro-field">
                 <label class="pro-label">Description détaillée</label>
                 <textarea placeholder="Numéro de série, spécifications techniques..." [(ngModel)]="form.description"
-                  class="pro-textarea"></textarea>
+                  maxlength="500" rows="3" class="pro-textarea"></textarea>
+                <span class="form-field-help">{{form.description.length}} / 500 caractères</span>
               </div>
             </div>
           </div>
@@ -262,28 +263,28 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
             <div class="asset-create-location-grid">
               <div class="pro-field">
                 <label class="pro-label">Site *</label>
-                <select [ngModel]="selectedSiteId()" (ngModelChange)="onSiteChange($event)" class="pro-select">
+                <select [ngModel]="selectedSiteId()" (ngModelChange)="onSiteChange($event)" class="pro-select" required>
                   <option [value]="null">Sélectionner un site…</option>
                   <option *ngFor="let s of siteOptions()" [value]="s.id">{{s.label}} ({{s.code}})</option>
                 </select>
               </div>
               <div class="pro-field">
                 <label class="pro-label">Bâtiment *</label>
-                <select [ngModel]="selectedBuildingId()" (ngModelChange)="onBuildingChange($event)" [disabled]="!selectedSiteId()" class="pro-select">
+                <select [ngModel]="selectedBuildingId()" (ngModelChange)="onBuildingChange($event)" [disabled]="!selectedSiteId()" class="pro-select" required>
                   <option [value]="null">Sélectionner un bâtiment…</option>
                   <option *ngFor="let b of buildingOptions()" [value]="b.id">{{b.label}} ({{b.code}})</option>
                 </select>
               </div>
               <div class="pro-field">
                 <label class="pro-label">Étage *</label>
-                <select [ngModel]="selectedFloorId()" (ngModelChange)="onFloorChange($event)" [disabled]="!selectedBuildingId()" class="pro-select">
+                <select [ngModel]="selectedFloorId()" (ngModelChange)="onFloorChange($event)" [disabled]="!selectedBuildingId()" class="pro-select" required>
                   <option [value]="null">Sélectionner un étage…</option>
                   <option *ngFor="let f of floorOptions()" [value]="f.id">{{f.label}} ({{f.code}})</option>
                 </select>
               </div>
               <div class="pro-field">
                 <label class="pro-label">Local *</label>
-                <select [ngModel]="selectedLocalId()" (ngModelChange)="onLocalChange($event)" [disabled]="!selectedFloorId()" class="pro-select">
+                <select [ngModel]="selectedLocalId()" (ngModelChange)="onLocalChange($event)" [disabled]="!selectedFloorId()" class="pro-select" required>
                   <option [value]="null">Sélectionner un local…</option>
                   <option *ngFor="let r of localOptions()" [value]="r.id">{{r.label}} ({{r.code}})</option>
                 </select>
@@ -302,14 +303,14 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
               </div>
               <div class="pro-field" *ngIf="!editingId()">
                 <label class="pro-label">Code Analytique *</label>
-                <select [(ngModel)]="form.analyticCode" class="pro-select">
+                <select [(ngModel)]="form.analyticCode" class="pro-select" required>
                   <option value="">Sélectionner…</option>
                   <option *ngFor="let a of analyticRefs()" [value]="a.analyticCode">{{a.analyticCode}} – {{a.libelle}}</option>
                 </select>
               </div>
               <div class="pro-field" *ngIf="!editingId()">
                 <label class="pro-label">Nature Comptable *</label>
-                <select [(ngModel)]="form.natureCode" class="pro-select">
+                <select [(ngModel)]="form.natureCode" class="pro-select" required>
                   <option value="">Sélectionner…</option>
                   <option *ngFor="let n of natureRefs()" [value]="n.natureCode">{{n.natureCode}} – {{n.libelle}}</option>
                 </select>
@@ -331,25 +332,25 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
             <div class="pro-grid-3" style="gap:20px">
               <div class="pro-field">
                 <label class="pro-label">Date Acquisition *</label>
-                <input type="date" [max]="today" [(ngModel)]="form.dateAcquisition" class="pro-input"/>
+                <input type="date" [max]="today" [(ngModel)]="form.dateAcquisition" required class="pro-input"/>
               </div>
               <div class="pro-field">
                 <label class="pro-label">Valeur d'origine (XOF) *</label>
-                <input type="number" min="0.01" step="0.01" placeholder="0" [(ngModel)]="form.valeur" class="pro-input"/>
+                <input type="number" min="0.01" step="0.01" placeholder="0" [(ngModel)]="form.valeur" required class="pro-input"/>
               </div>
               <div class="pro-field" *ngIf="form.methodeAmortissement !== 'UNITE_OEUVRE'">
                 <label class="pro-label">Taux Amort. (%) *</label>
-                <input type="number" min="0.01" max="100" step="0.01" placeholder="20" [(ngModel)]="form.tauxAmortissement" class="pro-input"/>
+                <input type="number" min="0.01" max="100" step="0.01" placeholder="20" [(ngModel)]="form.tauxAmortissement" required class="pro-input"/>
               </div>
               <div class="pro-field">
                 <label class="pro-label">Méthode *</label>
-                <select [(ngModel)]="form.methodeAmortissement" class="pro-select">
+                <select [(ngModel)]="form.methodeAmortissement" class="pro-select" required>
                   <option *ngFor="let m of methods" [value]="m">{{m.replace('_',' ')}}</option>
                 </select>
               </div>
               <div class="pro-field" *ngIf="form.methodeAmortissement === 'UNITE_OEUVRE'">
                 <label class="pro-label">Volume total d'unités d'œuvre *</label>
-                <input type="number" min="1" step="1" placeholder="Ex. 100000" [(ngModel)]="form.totalUnitesOeuvre" class="pro-input"/>
+                <input type="number" min="1" step="1" placeholder="Ex. 100000" [(ngModel)]="form.totalUnitesOeuvre" required class="pro-input"/>
               </div>
               <div class="pro-field">
                 <label class="pro-label">Fournisseur</label>
@@ -361,10 +362,13 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
             </div>
           </div>
 
+          <div *ngIf="isCreateStepInvalid()" class="form-warning-note">
+            Complétez les champs obligatoires de cette étape pour continuer.
+          </div>
           <div class="asset-create-navigation">
             <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
             <ui-btn *ngIf="createStep() > 1" variant="surface" (click)="previousCreateStep()">Précédent</ui-btn>
-            <ui-btn *ngIf="createStep() < 3" (click)="nextCreateStep()">Suivant</ui-btn>
+            <ui-btn *ngIf="createStep() < 3" (click)="nextCreateStep()" [disabled]="isCreateStepInvalid()">Suivant</ui-btn>
             <ui-btn *ngIf="createStep() === 3" (click)="create()" [disabled]="creating() || (!editingId() && (!form.geoCode || !form.analyticCode || !form.natureCode)) || !form.libelle || !form.dateAcquisition || !form.valeur || isFinancialFormInvalid()" [loading]="creating()">
               {{ editingId() ? 'Enregistrer les modifications' : 'Enregistrer l\'actif' }}
             </ui-btn>
@@ -901,11 +905,43 @@ export class ImmobilisationsComponent implements OnInit {
     this.createStep.set(1);
   }
 
+  isCreateStepInvalid(): boolean {
+    const step = this.createStep();
+    if (step === 1) {
+      return !this.form.libelle.trim()
+        || this.form.libelle.trim().length > 200
+        || this.form.description.length > 500;
+    }
+    if (step === 2) {
+      if (this.editingId()) return false;
+      return !this.selectedSiteId()
+        || !this.selectedBuildingId()
+        || !this.selectedFloorId()
+        || !this.selectedLocalId()
+        || !this.form.geoCode
+        || !this.form.analyticCode
+        || this.form.analyticCode.length > 2
+        || !this.form.natureCode
+        || this.form.natureCode.length > 2;
+    }
+    return !this.form.dateAcquisition
+      || this.form.dateAcquisition > this.today
+      || !Number.isFinite(Number(this.form.valeur))
+      || Number(this.form.valeur) <= 0
+      || this.isFinancialFormInvalid();
+  }
+
   nextCreateStep() {
+    if (this.isCreateStepInvalid()) {
+      this.createError.set("Complétez les champs obligatoires avant de passer à l'étape suivante.");
+      return;
+    }
+    this.createError.set('');
     this.createStep.update(step => Math.min(3, step + 1));
   }
 
   previousCreateStep() {
+    this.createError.set('');
     this.createStep.update(step => Math.max(1, step - 1));
   }
 
@@ -943,20 +979,18 @@ export class ImmobilisationsComponent implements OnInit {
   }
 
   isFinancialFormInvalid(): boolean {
-    if (this.selectedSiteId() && !this.selectedLocalId() && !this.form.clearLocation) {
-      return true;
-    }
+    if (this.selectedSiteId() && !this.selectedLocalId() && !this.form.clearLocation) return true;
     const value = Number(this.form.valeur);
     if (!this.form.dateAcquisition || this.form.dateAcquisition > this.today
-        || !Number.isFinite(value) || value <= 0) {
-      return true;
-    }
+        || !Number.isFinite(value) || value <= 0) return true;
+
+    if (!['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'].includes(this.form.methodeAmortissement)) return true;
     if (this.form.methodeAmortissement === 'UNITE_OEUVRE') {
       const totalUnits = Number(this.form.totalUnitesOeuvre);
-      return !Number.isSafeInteger(totalUnits) || totalUnits <= 0;
+      return !Number.isSafeInteger(totalUnits) || totalUnits <= 0 || !!this.form.tauxAmortissement;
     }
     const rate = Number(this.form.tauxAmortissement);
-    return !Number.isFinite(rate) || rate <= 0 || rate > 100;
+    return !Number.isFinite(rate) || rate <= 0 || rate > 100 || !!this.form.totalUnitesOeuvre;
   }
 
   onSearchSiteChange(siteId: any) {
@@ -991,6 +1025,10 @@ export class ImmobilisationsComponent implements OnInit {
   }
 
   async create() {
+    if (this.isCreateStepInvalid() || this.isFinancialFormInvalid()) {
+      this.createError.set("Vérifiez les champs obligatoires et les paramètres d'amortissement avant l'enregistrement.");
+      return;
+    }
     this.creating.set(true); this.createError.set('');
     try {
       const payload = {
