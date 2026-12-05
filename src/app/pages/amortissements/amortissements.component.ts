@@ -343,7 +343,7 @@ export class AmortissementsComponent implements OnInit {
       || !this.planCheckDone()
       || this.hasAutomaticPlan()
       || asset.etat === 'CEDE'
-      || !/^\\d{4}-(0[1-9]|1[0-2])$/.test(this.form.periode)
+      || !/^\d{4}-(0[1-9]|1[0-2])$/.test(this.form.periode)
       || this.form.periode > this.currentPeriod()
       || (!!acquisitionDate && this.form.periode < acquisitionDate.slice(0, 7))
       || !this.form.dateCalcul
