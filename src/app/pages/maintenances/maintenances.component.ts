@@ -28,7 +28,7 @@ function badge(text: string, color: string) {
           <h1 class="page-title">Maintenances</h1>
           <p class="page-subtitle">Suivi des interventions et des entretiens préventifs.</p>
         </div>
-        <ui-btn size="lg" (click)="showCreate.set(true)" [extraStyle]="{borderRadius:'16px'}">
+        <ui-btn size="lg" (click)="openCreate()" [extraStyle]="{borderRadius:'16px'}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="16" height="16"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
           Nouvelle intervention
         </ui-btn>
@@ -63,9 +63,10 @@ function badge(text: string, color: string) {
         visualTitle="Journal technique"
         visualSubtitle="Une saisie propre pour un suivi fiable des interventions"
         [showFooter]="true"
+        [fitViewport]="true"
         [bodyPadding]="'20px 22px'"
         [width]="620">
-        <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="form-modal-stack">
           <div class="pro-grid-2" style="gap:14px">
             <div class="modal-summary-card" style="background:linear-gradient(180deg, rgba(37,99,235,0.12), rgba(37,99,235,0.04)), rgba(255,255,255,0.88);border-color:rgba(37,99,235,0.16)">
               <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-bright);margin-bottom:8px">Traceabilite</div>
@@ -101,7 +102,7 @@ function badge(text: string, color: string) {
             </div>
             <div class="pro-field">
               <label class="pro-label">Date d'intervention *</label>
-              <input type="date" [(ngModel)]="form.dateIntervention"
+              <input type="date" [max]="today" [(ngModel)]="form.dateIntervention"
                 class="pro-input"/>
             </div>
           </div>
@@ -109,26 +110,27 @@ function badge(text: string, color: string) {
           <div class="pro-grid-2">
             <div class="pro-field">
               <label class="pro-label">Prestataire</label>
-              <input placeholder="Nom du prestataire…" [(ngModel)]="form.prestataire"
+              <input maxlength="200" placeholder="Nom du prestataire…" [(ngModel)]="form.prestataire"
                 class="pro-input"/>
             </div>
             <div class="pro-field">
-              <label class="pro-label">Coût (XOF)</label>
-              <input type="number" placeholder="0" [(ngModel)]="form.cout"
+              <label class="pro-label">Coût de l'intervention (XOF) *</label>
+              <input type="number" min="0.01" step="0.01" placeholder="Ex. 25000" [(ngModel)]="form.cout"
                 class="pro-input"/>
             </div>
           </div>
 
           <div class="pro-field">
             <label class="pro-label">Commentaire / Observations</label>
-            <textarea placeholder="Détails de l'intervention, pièces remplacées…" [(ngModel)]="form.commentaire"
+            <textarea maxlength="1000" rows="3" placeholder="Détails de l'intervention, pièces remplacées…" [(ngModel)]="form.commentaire"
               class="pro-textarea"></textarea>
+            <span class="form-field-help">{{form.commentaire.length}} / 1 000 caractères</span>
           </div>
 
-          <div modal-footer style="display:flex;gap:12px;justify-content:flex-end;width:100%">
-            <ui-btn variant="ghost" (click)="showCreate.set(false);createError.set('')">Annuler</ui-btn>
-            <ui-btn (click)="create()" [loading]="creating()" [disabled]="creating()||!form.immobilisationId||!form.typeMaintenance||!form.dateIntervention">Enregistrer</ui-btn>
-          </div>
+        </div>
+        <div modal-footer class="form-modal-actions">
+          <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
+          <ui-btn (click)="create()" [loading]="creating()" [disabled]="creating() || isFormInvalid()">Enregistrer l'intervention</ui-btn>
         </div>
       </ui-modal>
     </div>
@@ -144,7 +146,40 @@ export class MaintenancesComponent implements OnInit {
   success = signal('');
   selectedImmoId = '';
   types = TYPES_MAINT;
+  today = new Date().toISOString().slice(0, 10);
   form = { immobilisationId: '', typeMaintenance: '', dateIntervention: '', prestataire: '', cout: '', commentaire: '' };
+
+  openCreate(): void {
+    this.form = {
+      immobilisationId: this.selectedImmoId || '',
+      typeMaintenance: '',
+      dateIntervention: this.today,
+      prestataire: '',
+      cout: '',
+      commentaire: ''
+    };
+    this.createError.set('');
+    this.showCreate.set(true);
+  }
+
+  closeCreate(): void {
+    this.showCreate.set(false);
+    this.createError.set('');
+  }
+
+  isFormInvalid(): boolean {
+    const cost = Number(this.form.cout);
+    return !this.form.immobilisationId
+      || !this.immobils().some(item => String(item.id) === String(this.form.immobilisationId))
+      || !this.types.includes(this.form.typeMaintenance)
+      || this.form.typeMaintenance.length > 50
+      || !this.form.dateIntervention
+      || this.form.dateIntervention > this.today
+      || !Number.isFinite(cost)
+      || cost <= 0
+      || this.form.prestataire.length > 200
+      || this.form.commentaire.length > 1000;
+  }
 
   columns = [
     { key: 'immobilisationId', label: 'Actif', render: (v: any) => `Actif #${v}` },
@@ -175,6 +210,10 @@ export class MaintenancesComponent implements OnInit {
   }
 
   async create() {
+    if (this.isFormInvalid()) {
+      this.createError.set("Renseignez l'actif, le type, une date valide et un coût strictement positif.");
+      return;
+    }
     this.creating.set(true); this.createError.set('');
     try {
       await this.api.createMaintenance({
@@ -182,7 +221,7 @@ export class MaintenancesComponent implements OnInit {
         typeMaintenance: this.form.typeMaintenance,
         dateIntervention: this.form.dateIntervention,
         prestataire: this.form.prestataire,
-        cout: this.form.cout ? parseFloat(this.form.cout) : null,
+        cout: Number(this.form.cout),
         commentaire: this.form.commentaire,
       });
       this.showCreate.set(false);
