@@ -249,7 +249,7 @@ app-root { display: block; min-height: 100%; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-.page-in    { animation: in 0.55s var(--ease) both; }
+.page-in    { animation: fadeIn 0.55s var(--ease) both; } /* Keep page ancestors free of transforms so fixed dialogs use the viewport. */
 .scale-in   { animation: scale-in 0.45s var(--ease) both; }
 .fade-in    { animation: fadeIn 0.35s var(--ease) both; }
 .slide-up   { animation: slide-up 0.6s var(--ease) both; }
