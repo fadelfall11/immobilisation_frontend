@@ -18,24 +18,27 @@ interface DashboardMetric {
   imports: [CommonModule, AlertComponent, DataTableComponent],
   template: `
     <div class="page-shell dashboard-page">
-      <header class="dashboard-heading">
-        <div>
-          <div class="page-eyebrow">GESTION DU PATRIMOINE</div>
-          <h1 class="page-title">Vue d’ensemble</h1>
-          <p class="page-subtitle">Suivez la valeur et l’activité de votre parc immobilisé.</p>
+      <section class="dashboard-welcome" aria-label="Bienvenue sur ImmobManager">
+        <div class="dashboard-welcome-copy">
+          <span class="dashboard-welcome-kicker">IMMOBMANAGER · GESTION DU PATRIMOINE</span>
+          <h1>Votre patrimoine, sous contrôle.</h1>
+          <p>Gérez vos immobilisations et suivez leur évolution en toute simplicité.</p>
+          <div class="dashboard-welcome-actions">
+            <span class="dashboard-welcome-period">Exercice {{ currentYear }}</span>
+            <button type="button" class="dashboard-welcome-button" (click)="loadData()" [disabled]="loading()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0112-2L20 12M4 12l2.4 5a7 7 0 0012-2"/>
+              </svg>
+              Actualiser les données
+            </button>
+          </div>
         </div>
-        <div class="dashboard-heading-actions">
-          <span class="dashboard-year-label">Exercice {{ currentYear }}</span>
-          <button type="button" class="dashboard-refresh" (click)="loadData()" [disabled]="loading()"
-            aria-label="Actualiser les données">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M20 7v5h-5M4 17v-5h5"/>
-              <path d="M5.6 9a7 7 0 0112-2L20 12M4 12l2.4 5a7 7 0 0012-2"/>
-            </svg>
-            Actualiser
-          </button>
+        <div class="dashboard-welcome-art" aria-hidden="true">
+          <div class="welcome-building welcome-building-back"></div>
+          <div class="welcome-building welcome-building-front"></div>
+          <div class="welcome-orb"></div>
         </div>
-      </header>
+      </section>
 
       <ui-alert *ngIf="loadError()" type="error">{{ loadError() }}</ui-alert>
 
