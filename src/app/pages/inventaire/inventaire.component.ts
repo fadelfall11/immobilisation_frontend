@@ -42,7 +42,7 @@ function badge(text: string, color: string) {
                 <div class="hero-metric-sub">A suivre aujourd'hui</div>
               </div>
             </div>
-            <ui-btn size="lg" (click)="showCreate.set(true)" [extraStyle]="{borderRadius:'16px'}">
+            <ui-btn size="lg" (click)="openCreate()" [extraStyle]="{borderRadius:'16px'}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="16" height="16"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
               Nouvelle session
             </ui-btn>
@@ -135,23 +135,25 @@ function badge(text: string, color: string) {
       </ui-modal>
 
       <!-- CREATE MODAL -->
-      <ui-modal [open]="showCreate()" (close)="showCreate.set(false);createError.set('')" title="Nouvelle session d'inventaire" [width]="520">
-        <div style="display:flex;flex-direction:column;gap:20px">
+      <ui-modal [open]="showCreate()" (close)="closeCreate()" title="Nouvelle session d'inventaire"
+        eyebrow="Campagne de contrôle"
+        subtitle="Définissez la session qui servira à vérifier la présence des immobilisations."
+        tone="indigo" [showFooter]="true" [fitViewport]="true"
+        [bodyPadding]="'20px 22px'" [width]="560">
+        <div class="form-modal-stack">
           <ui-alert *ngIf="createError()" type="error">{{createError()}}</ui-alert>
           <div style="display:flex;flex-direction:column;gap:8px">
             <label style="font-size:12px;font-weight:700;color:var(--text-3)">Libellé de la session *</label>
-            <input placeholder="Ex: Inventaire physique Q1 2025…" [(ngModel)]="form.libelle"
-              style="padding:12px 16px;border-radius:var(--r-sm);font-size:14px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)"/>
+            <input maxlength="200" required placeholder="Ex: Inventaire physique Q1 2025…" [(ngModel)]="form.libelle" class="pro-input"/>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px">
             <label style="font-size:12px;font-weight:700;color:var(--text-3)">Date de début *</label>
-            <input type="date" [(ngModel)]="form.dateDebut"
-              style="padding:12px 16px;border-radius:var(--r-sm);font-size:14px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)"/>
+            <input type="date" [(ngModel)]="form.dateDebut" class="pro-input"/>
           </div>
-          <div style="display:flex;gap:12px;justify-content:flex-end;padding-top:12px;border-top:1px solid var(--border-1)">
-            <ui-btn variant="ghost" (click)="showCreate.set(false);createError.set('')">Annuler</ui-btn>
-            <ui-btn (click)="createSession()" [loading]="creating()" [disabled]="creating()||!form.libelle||!form.dateDebut">Créer la session</ui-btn>
-          </div>
+        </div>
+        <div modal-footer class="form-modal-actions">
+          <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
+          <ui-btn (click)="createSession()" [loading]="creating()" [disabled]="creating() || isSessionFormInvalid()">Créer la session</ui-btn>
         </div>
       </ui-modal>
     </div>
@@ -170,7 +172,8 @@ export class InventaireComponent implements OnInit {
   scanError = signal('');
   scanSuccess = signal('');
   scanning = signal(false);
-  form = { libelle: '', dateDebut: '' };
+  today = new Date().toISOString().slice(0, 10);
+  form = { libelle: '', dateDebut: this.today };
   scanForm = { qrCodeScanne: '', remarques: '' };
 
   ligneColumns = [
@@ -234,10 +237,31 @@ export class InventaireComponent implements OnInit {
     }
   }
 
+  openCreate(): void {
+    this.form = { libelle: '', dateDebut: this.today };
+    this.createError.set('');
+    this.showCreate.set(true);
+  }
+
+  closeCreate(): void {
+    this.showCreate.set(false);
+    this.createError.set('');
+  }
+
+  isSessionFormInvalid(): boolean {
+    return !this.form.libelle.trim()
+      || this.form.libelle.trim().length > 200
+      || !this.form.dateDebut;
+  }
+
   async createSession() {
+    if (this.isSessionFormInvalid()) {
+      this.createError.set("Renseignez un libellé de 200 caractères maximum et une date de début.");
+      return;
+    }
     this.creating.set(true); this.createError.set('');
     try {
-      await this.api.createSession(this.form);
+      await this.api.createSession({ libelle: this.form.libelle.trim(), dateDebut: this.form.dateDebut });
       this.showCreate.set(false);
       this.form = { libelle: '', dateDebut: '' };
       this.success.set('Session créée avec succès');
