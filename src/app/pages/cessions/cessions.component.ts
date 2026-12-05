@@ -137,7 +137,7 @@ function badge(text: string, color: string) {
           <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
           <ui-btn (click)="create()" [loading]="creating()" [disabled]="creating() || isFormInvalid()">Confirmer la sortie</ui-btn>
         </div>
-
+      </ui-modal>
     </div>
   `
 })
