@@ -148,7 +148,7 @@ function badge(text: string, color: string) {
           </div>
           <div style="display:flex;flex-direction:column;gap:8px">
             <label style="font-size:12px;font-weight:700;color:var(--text-3)">Date de début *</label>
-            <input type="date" [(ngModel)]="form.dateDebut" class="pro-input"/>
+            <input type="date" [max]="today" [(ngModel)]="form.dateDebut" class="pro-input"/>
           </div>
         </div>
         <div modal-footer class="form-modal-actions">
@@ -251,7 +251,8 @@ export class InventaireComponent implements OnInit {
   isSessionFormInvalid(): boolean {
     return !this.form.libelle.trim()
       || this.form.libelle.trim().length > 200
-      || !this.form.dateDebut;
+      || !/^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$/.test(this.form.dateDebut)
+      || this.form.dateDebut > this.today;
   }
 
   async createSession() {
