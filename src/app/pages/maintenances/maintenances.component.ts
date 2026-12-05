@@ -54,7 +54,7 @@ function badge(text: string, color: string) {
       </ui-card>
 
       <!-- MODAL CREATE -->
-      <ui-modal [open]="showCreate()" (close)="showCreate.set(false);createError.set('')"
+      <ui-modal [open]="showCreate()" (close)="closeCreate()"
         title="Enregistrer une intervention"
         eyebrow="Atelier maintenance"
         subtitle="Documentez chaque intervention avec l’actif, le type d’opération, le prestataire et le coût associé."
