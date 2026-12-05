@@ -3613,3 +3613,201 @@ h1.page-title,
     width: 100%;
   }
 }
+
+
+/* Formulaire de saisie des amortissements manuels */
+.amort-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.amort-create-form .pro-field { min-width: 0; }
+.amort-field-help {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.amort-field-error {
+  display: block;
+  margin-top: 3px;
+  color: var(--red);
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.amort-asset-summary {
+  overflow: hidden;
+  border: 1px solid var(--accent-border);
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+.amort-asset-summary-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--accent-border);
+}
+.amort-asset-summary-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.amort-summary-kicker {
+  color: var(--accent-hover);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.amort-asset-summary-heading strong {
+  overflow-wrap: anywhere;
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 750;
+}
+.amort-asset-code {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+.amort-manual-tag {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  color: var(--accent-hover);
+  background: var(--bg-panel);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.amort-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.amort-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 11px 13px;
+}
+.amort-summary-item + .amort-summary-item {
+  border-left: 1px solid var(--accent-border);
+}
+.amort-summary-item span {
+  color: var(--text-3);
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.amort-summary-item strong {
+  overflow-wrap: anywhere;
+  color: var(--text-1);
+  font-size: 11px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.amort-status-note,
+.amort-warning-note {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.amort-status-note {
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  background: var(--surface-1);
+}
+.amort-warning-note {
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+.amort-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--bg-panel);
+}
+.amort-form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 750;
+}
+.amort-section-number {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  border-radius: 7px;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  font-size: 9px;
+  font-weight: 800;
+}
+.amort-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.amort-calculated-input {
+  color: var(--text-1) !important;
+  background: var(--surface-1) !important;
+  font-weight: 750 !important;
+}
+.amort-calculation-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  color: var(--text-2);
+  background: var(--green-soft);
+  font-size: 11px;
+}
+.amort-calculation-preview strong {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.amort-create-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .amort-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amort-summary-item:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--accent-border);
+  }
+  .amort-summary-item:nth-child(4) { border-top: 1px solid var(--accent-border); }
+}
+@media (max-width: 520px) {
+  .amort-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .amort-create-footer { display: grid; grid-template-columns: 1fr; }
+  .amort-create-footer ui-btn { width: 100%; }
+  .amort-asset-summary-heading { flex-direction: column; }
+}
