@@ -257,57 +257,64 @@ function generatePassword(length: number = 12): string {
       </ng-container>
 
       <!-- CREATE USER MODAL -->
-      <ui-modal [open]="showCreate()" (close)="showCreate.set(false);resetCreateForm()" title="✨ Créer un Nouvel Utilisateur" [width]="600">
-        <div style="display:flex;flex-direction:column;gap:20px">
+      <ui-modal [open]="showCreate()" (close)="closeCreate()" title="Créer un nouvel utilisateur"
+        eyebrow="Administration des accès"
+        subtitle="Créez un compte et attribuez-lui son rôle dans l'application."
+        tone="indigo" [showFooter]="true" [fitViewport]="true"
+        [bodyPadding]="'20px 22px'" [width]="640">
+        <div class="form-modal-stack">
           <ui-alert *ngIf="createError()" type="error">{{createError()}}</ui-alert>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
             <div style="display:flex;flex-direction:column;gap:8px">
-              <label style="font-size:12px;font-weight:700;color:var(--text-3)">Prénom *</label>
-              <input placeholder="Jean" [(ngModel)]="form.prenom" style="padding:12px 16px;border-radius:12px;font-size:14px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)"/>
+              <label class="pro-label">Prénom *</label>
+              <input class="pro-input" maxlength="100" required placeholder="Jean" [(ngModel)]="form.prenom"/>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px">
-              <label style="font-size:12px;font-weight:700;color:var(--text-3)">Nom *</label>
-              <input placeholder="Dupont" [(ngModel)]="form.nom" style="padding:12px 16px;border-radius:12px;font-size:14px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)"/>
+              <label class="pro-label">Nom *</label>
+              <input class="pro-input" maxlength="100" required placeholder="Dupont" [(ngModel)]="form.nom"/>
             </div>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:8px">
-            <label style="font-size:12px;font-weight:700;color:var(--text-3)">Email *</label>
-            <input type="email" placeholder="jean.dupont@example.com" [(ngModel)]="form.email" style="padding:12px 16px;border-radius:12px;font-size:14px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)"/>
+            <label class="pro-label">Email *</label>
+            <input type="email" maxlength="100" required placeholder="jean.dupont@example.com" [(ngModel)]="form.email" class="pro-input"/>
+            <span *ngIf="form.email && emailInvalid()" class="form-field-error">Saisissez une adresse e-mail valide.</span>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:8px">
-            <label style="font-size:12px;font-weight:700;color:var(--text-3)">Nom d'utilisateur *</label>
-            <input placeholder="jean.dupont" [(ngModel)]="form.username" minlength="3" maxlength="50" required style="padding:12px 16px;border-radius:12px;font-size:14px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)"/>
+            <label class="pro-label">Nom d'utilisateur *</label>
+            <input placeholder="jean.dupont" [(ngModel)]="form.username" minlength="3" maxlength="50" required class="pro-input"/>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
             <div style="display:flex;flex-direction:column;gap:8px">
-              <label style="font-size:12px;font-weight:700;color:var(--text-3)">Rôle *</label>
-              <select [(ngModel)]="form.role" style="padding:12px 16px;border-radius:12px;font-size:14px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1)">
+              <label class="pro-label">Rôle *</label>
+              <select [(ngModel)]="form.role" class="pro-select" required>
                 <option *ngFor="let r of roles" [value]="r">{{r}}</option>
               </select>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px">
-              <label style="font-size:12px;font-weight:700;color:var(--text-3)">Mot de passe *</label>
+              <label class="pro-label">Mot de passe *</label>
               <div style="display:flex;gap:8px">
-                <input type="password" placeholder="••••••••" [(ngModel)]="form.motPasse" style="padding:12px 16px;border-radius:12px;font-size:14px;border:1px solid var(--border-1);background:var(--field-bg);color:var(--text-1);flex:1"/>
+                <input type="password" placeholder="Minimum 8 caractères" [(ngModel)]="form.motPasse" minlength="8" maxlength="100" required class="pro-input" style="flex:1"/>
                 <ui-btn variant="ghost" (click)="form.motPasse = generateSecurePassword()" [extraStyle]="{minWidth:'50px',borderRadius:'12px'}">🔄</ui-btn>
-              </div>
+              </button>
             </div>
           </div>
 
-          <div style="display:flex;gap:12px;justify-content:flex-end;padding-top:12px;border-top:1px solid var(--border-1)">
-            <ui-btn variant="ghost" (click)="showCreate.set(false);resetCreateForm()" [extraStyle]="{borderRadius:'12px'}">Annuler</ui-btn>
-            <ui-btn (click)="create()" [loading]="creating()" [disabled]="creating()||form.username.trim().length<3||!form.email||!form.nom||!form.prenom||form.motPasse.length<8" [extraStyle]="{borderRadius:'12px',background:'linear-gradient(135deg, var(--blue-bright), var(--purple))'}">Créer l'utilisateur</ui-btn>
-          </div>
+        </div>
+        <div modal-footer class="form-modal-actions">
+          <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
+          <ui-btn (click)="create()" [loading]="creating()" [disabled]="creating() || isCreateInvalid()">Créer l'utilisateur</ui-btn>
         </div>
       </ui-modal>
 
       <!-- EDIT USER MODAL (Premium) -->
-      <ui-modal [open]="!!editUser()" (close)="editUser.set(null)" [title]="'👤 Gérer: '+((editUser()?.prenom||'')+' '+(editUser()?.nom||''))" [width]="700">
-        <div *ngIf="editUser()" style="display:flex;flex-direction:column;gap:20px">
+      <ui-modal [open]="!!editUser()" (close)="editUser.set(null)" [title]="'Gérer : '+((editUser()?.prenom||'')+' '+(editUser()?.nom||''))"
+        eyebrow="Paramètres du compte" tone="slate" [showFooter]="true" [fitViewport]="true"
+        [bodyPadding]="'20px 22px'" [width]="700">
+        <div *ngIf="editUser()" class="form-modal-stack">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div style="padding:16px;background:rgba(99,102,241,0.1);border-radius:12px;border:1px solid rgba(99,102,241,0.2)">
               <div style="font-size:11px;font-weight:700;color:var(--blue-bright)">EMAIL</div>
@@ -333,19 +340,19 @@ function generatePassword(length: number = 12): string {
             </div>
             <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
               <span [style.color]="editActif ? 'var(--green)' : 'var(--red)'" style="font-size:13px;font-weight:700">{{editActif ? '✓ Actif' : '✕ Inactif'}}</span>
-              <div (click)="editActif = !editActif"
+              <button type="button" role="switch" [attr.aria-checked]="editActif" aria-label="Activer ou désactiver le compte"
+                (click)="editActif = !editActif"
                 [style.background]="editActif ? 'var(--green)' : 'rgba(255,255,255,0.1)'"
-                style="width:44px;height:24px;border-radius:99px;cursor:pointer;position:relative;transition:all 0.3s">
+                style="width:44px;height:24px;border:0;padding:0;border-radius:99px;cursor:pointer;position:relative;transition:all 0.3s">
                 <div [style.left]="editActif ? '22px' : '2px'" style="position:absolute;top:2px;width:20px;height:20px;background:white;border-radius:99px;transition:all 0.3s;box-shadow:0 2px 4px rgba(0,0,0,0.3)"></div>
               </div>
             </div>
           </div>
 
-          <div style="display:flex;gap:8px;border-top:1px solid var(--border-1);padding-top:16px;flex-wrap:wrap">
-            <div style="flex:1"></div>
-            <ui-btn variant="ghost" (click)="editUser.set(null)" [extraStyle]="{borderRadius:'12px'}">Annuler</ui-btn>
-            <ui-btn (click)="saveEdit()" [loading]="saving()" [extraStyle]="{borderRadius:'12px',background:'linear-gradient(135deg, var(--green), var(--green))'}">✓ Enregistrer</ui-btn>
-          </div>
+        </div>
+        <div modal-footer class="form-modal-actions">
+          <ui-btn variant="ghost" (click)="editUser.set(null)">Annuler</ui-btn>
+          <ui-btn (click)="saveEdit()" [loading]="saving()" [disabled]="saving() || !roles.includes(editRole)">Enregistrer les modifications</ui-btn>
         </div>
       </ui-modal>
 
@@ -539,17 +546,50 @@ export class AdministrationComponent implements OnInit {
     finally { this.saving.set(false); }
   }
 
+  openCreate(): void {
+    this.resetCreateForm();
+    this.createError.set('');
+    this.showCreate.set(true);
+  }
+
+  closeCreate(): void {
+    this.showCreate.set(false);
+    this.createError.set('');
+    this.resetCreateForm();
+  }
+
+  emailInvalid(): boolean {
+    const email = this.form.email.trim();
+    return !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+  }
+
+  isCreateInvalid(): boolean {
+    const username = this.form.username.trim();
+    return !this.form.prenom.trim() || this.form.prenom.trim().length > 100
+      || !this.form.nom.trim() || this.form.nom.trim().length > 100
+      || !this.form.email.trim() || this.form.email.length > 100 || this.emailInvalid()
+      || username.length < 3 || username.length > 50
+      || !this.roles.includes(this.form.role)
+      || this.form.motPasse.length < 8 || this.form.motPasse.length > 100;
+  }
+
   async create() {
     const username = this.form.username.trim();
-    if (username.length < 3 || username.length > 50 || this.form.motPasse.length < 8) {
-      this.createError.set('Le nom d’utilisateur doit contenir 3 à 50 caractères et le mot de passe au moins 8 caractères.');
+    if (this.isCreateInvalid()) {
+      this.createError.set("Vérifiez les noms, l'adresse e-mail, le nom d'utilisateur, le rôle et le mot de passe (8 à 100 caractères).");
       return;
     }
 
     this.creating.set(true); 
     this.createError.set('');
     try {
-      await this.api.createUser({ ...this.form, username });
+      await this.api.createUser({
+        ...this.form,
+        prenom: this.form.prenom.trim(),
+        nom: this.form.nom.trim(),
+        email: this.form.email.trim(),
+        username
+      });
       this.showCreate.set(false);
       this.resetCreateForm();
       this.success.set('✓ Utilisateur créé avec succès');
