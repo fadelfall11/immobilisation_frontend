@@ -3973,6 +3973,19 @@ h1.page-title,
   font-variant-numeric: tabular-nums;
 }
 .form-calculation-preview strong.is-negative { color: var(--red); }
+.units-remaining-label {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  font-size: 10px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
 @media (max-width: 640px) {
   .form-modal-grid { grid-template-columns: minmax(0, 1fr); }
   .form-modal-full { grid-column: auto; }
