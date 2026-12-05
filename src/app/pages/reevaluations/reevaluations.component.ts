@@ -79,7 +79,7 @@ const NORMES = ['IFRS', 'PCG'];
             </div>
             <div class="pro-field">
               <label class="pro-label">Date de réévaluation *</label>
-              <input type="date" [min]="selectedAsset()?.dateAcquisition || null" [max]="maxAllowedDate()"
+              <input type="date" [min]="minAllowedDate()" [max]="maxAllowedDate()"
                 [(ngModel)]="form.dateReevaluation" class="pro-input"/>
             </div>
           </div>
@@ -166,9 +166,17 @@ export class ReevaluationsComponent implements OnInit {
     return rows.length ? rows[rows.length - 1] : null;
   }
 
-  maxAllowedDate(): string {
+  minAllowedDate(): string | null {
+    const acquisition = this.selectedAsset()?.dateAcquisition
+      ? String(this.selectedAsset().dateAcquisition).slice(0, 10)
+      : null;
     const latest = this.lastReevaluationDate();
-    return latest && latest < this.today ? this.today : this.today;
+    if (acquisition && latest) return acquisition > latest ? acquisition : latest;
+    return acquisition || latest;
+  }
+
+  maxAllowedDate(): string {
+    return this.today;
   }
 
   formatMoney(value: any): string {
