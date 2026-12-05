@@ -209,7 +209,6 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
         visualLabel="Actif"
         visualTitle="Gestion guidee"
         visualSubtitle="Structure claire pour un enregistrement rapide et fiable"
-        [showFooter]="true"
         [fitViewport]="true"
         [bodyPadding]="'18px 20px'"
         [width]="850">
@@ -362,14 +361,14 @@ const METHODS = ['LINEAIRE', 'DEGRESSIF', 'UNITE_OEUVRE'];
             </div>
           </div>
 
-        </div>
-        <div modal-footer class="asset-create-footer">
+          <div class="asset-create-navigation">
             <ui-btn variant="ghost" (click)="closeCreate()">Annuler</ui-btn>
             <ui-btn *ngIf="createStep() > 1" variant="surface" (click)="previousCreateStep()">Précédent</ui-btn>
             <ui-btn *ngIf="createStep() < 3" (click)="nextCreateStep()">Suivant</ui-btn>
             <ui-btn *ngIf="createStep() === 3" (click)="create()" [disabled]="creating() || (!editingId() && (!form.geoCode || !form.analyticCode || !form.natureCode)) || !form.libelle || !form.dateAcquisition || !form.valeur || isFinancialFormInvalid()" [loading]="creating()">
               {{ editingId() ? 'Enregistrer les modifications' : 'Enregistrer l\'actif' }}
             </ui-btn>
+          </div>
         </div>
       </ui-modal>
 
