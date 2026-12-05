@@ -114,7 +114,7 @@ export class FournisseursComponent implements OnInit {
 
   emailInvalid(): boolean {
     const email = this.form.email.trim();
-    return !!email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+    return !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
   isFormInvalid(): boolean {
