@@ -28,7 +28,7 @@ import { BtnComponent, AlertComponent } from '../../shared/components/ui/ui.comp
           <div class="login-card">
             <div class="login-card-header">
               <h1 class="login-title">Connexion</h1>
-              <p class="login-sub">Accédez à votre espace sécurisé ImmobManager.</p>
+              <p class="login-sub">Accédez à votre espace sécurisé AthlanConsul.</p>
             </div>
 
             <div class="login-fields">
@@ -62,7 +62,7 @@ import { BtnComponent, AlertComponent } from '../../shared/components/ui/ui.comp
             </div>
           </div>
 
-          <p class="login-footer">ImmobManager © {{ year }} — Sécurité maximale activée</p>
+          <p class="login-footer">AthlanConsul © {{ year }} — Sécurité maximale activée</p>
         </div>
       </div>
     </div>
